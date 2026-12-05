@@ -110,7 +110,7 @@ A workspace crop is worth investigating for fixed cameras, provided it includes 
 
 ## Dataset processing
 
-The planned processing steps are exact/near-duplicate handling, grouped dataset splitting and aspect-ratio-preserving resizing. Their effectiveness still needs controlled evaluation.
+I worked through dataset ingestion and preprocessing before the initial YOLO26n-seg training run. The workflow includes exact/near-duplicate handling, dataset splitting and aspect-ratio-preserving resizing. The proposed camera-priority retention strategy and improved scene-grouped splits still need controlled evaluation.
 
 ## Architecture selection — YOLO26n-seg
 
@@ -139,6 +139,6 @@ The normalized confusion matrix is organized with true classes as columns and pr
 
 The original report identifies possible data leakage from splitting related observations; the split has not been independently audited. Green/yellow apple and pink-box failures need manual investigation. Evaluate per-class and per-camera mask AP, boundary quality, 3D position error and inference latency on independent scenes before deploying the learned model.
 
-The model experiment is offline; the current ROS runtime uses the HSV baseline.
+The CNN model has been trained and evaluated offline as the next phase of the project after the classical HSV approach. The HSV implementation remains available in ROS 2 as a baseline while learned instance segmentation integration and grasp evaluation are developed.
 
 *This Markdown version preserves the numerical findings and reasoning from the original report. Original figure images are not yet included in this repository; the figure sections retain their original numbering and textual findings.*

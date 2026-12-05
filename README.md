@@ -1,62 +1,71 @@
 # Perception-based 5-DOF Manipulator
 
-A personal robotics project exploring RGB-D perception, 3D localization and motion planning for robotic picking in simulation.
+I am developing a custom robotic arm in Gazebo to learn how visual perception, 3D object localization and motion planning can be combined for pick-and-place operations. I first implemented a classical computer vision pipeline using HSV segmentation and have since moved towards CNN-based instance segmentation with YOLO26n-seg.
 
-**ROS 2 Jazzy · Gazebo Harmonic · MoveIt 2 · Python · OpenCV · NumPy · PyTorch / Ultralytics (offline experiments)**
+**ROS 2 Jazzy · Gazebo Harmonic · MoveIt 2 · Python · OpenCV · NumPy · Ultralytics**
 
 https://github.com/user-attachments/assets/59f17d8a-ea37-4d1c-9f52-54c49e8454e4
 
-## What I built
+## Phase 1 — Robot development and classical computer vision
 
-- A custom 5-DOF arm (four revolute joints and one prismatic joint), with a separately controlled gripper and ros2_control integration.
-- HSV-based segmentation and synchronized RGB-D back-projection to generate colour-specific 3D point clouds.
-- A MoveIt 2 interface for target transformation, approach planning and service-triggered grasp-and-lift motion.
-- A five-camera Gazebo setup for collecting images of coloured blocks and apples.
+- Designed a 5-DOF manipulator with four revolute joints, one prismatic joint and a separately controlled gripper.
+- Implemented HSV-based colour segmentation, synchronized RGB-D processing and 3D point cloud generation using camera intrinsics.
+- Transformed object positions into the robot base frame using TF2 and connected perception to MoveIt 2 for approach planning and service-triggered grasp-and-lift motion.
 
-## System overview
+The HSV implementation remains available as a working baseline for comparison with the learned perception pipeline.
 
 ```text
-RGB image → HSV segmentation ─┐
-Depth image + camera intrinsics ─┴→ 3D point cloud
-                                    → TF2 (robot base frame)
-                                    → MoveIt 2 → Arm + gripper
+RGB-D camera → HSV segmentation → Depth fusion → Object point cloud
+             → TF2 → MoveIt 2 → Arm and gripper
 ```
 
-The current ROS pipeline uses HSV, not YOLO. A selected colour cloud should contain one object for meaningful target estimation.
+[Run the existing HSV-based simulation](docs/SETUP_AND_USAGE.md) · [ROS topics and interfaces](docs/ROS_INTERFACES.md)
 
-## Dataset and model experiments
+## Phase 2 — CNN-based instance segmentation and MLOps
 
-I analysed a 15,391-frame simulation session at 1280 × 720, including object scale, repeated observations and camera coverage. The analysis motivated a 640-pixel long-edge candidate and an initial YOLO26n-seg experiment using multiscale features.
+I wanted to move beyond fixed HSV thresholds towards a perception model that learns object characteristics from data. Rather than directly selecting a pretrained model, I worked through dataset collection, analysis, data ingestion, architecture selection and initial model training.
 
-The first model has substantial errors on green/yellow apples and pink boxes. I am investigating annotation consistency, scene-level splitting and segmentation quality before integrating the learned model into ROS 2. These are preliminary results, not a validated autonomous grasping system.
-
-[Dataset analysis, architecture selection and initial results](docs/MLOps_Analysis_Report.md)
-
-## Run the simulation
-
-Ubuntu 24.04 with ROS 2 Jazzy, Gazebo Harmonic and MoveIt 2. Build the workspace first using the [setup guide](docs/SETUP_AND_USAGE.md).
-
-In separate sourced terminals:
-
-```bash
-ros2 launch roboarm_urdf_description gazebo.launch.py image_width:=640 image_height:=480
-ros2 run perception_roboarm segmentation_node --ros-args -p use_sim_time:=true
-ros2 run perception_roboarm depth_node --ros-args -p use_sim_time:=true
-ros2 launch roboarm_motion pick.launch.py cloud_topic:=/perception/red/points
+```mermaid
+flowchart TD
+    A["Gazebo: 4 fixed cameras + wrist RGB-D camera"] --> B["RGB images and segmentation masks"]
+    B --> C["Raw dataset analysis"]
+    C --> D["Data ingestion and preprocessing"]
+    D --> E["Model architecture and input resolution selection"]
+    E --> F["YOLO26n-seg training"]
+    F --> G["Model evaluation"]
+    G --> H["Next: ROS 2 integration and 3D grasp evaluation"]
 ```
 
-Plan and inspect the trajectory before requesting execution. See the setup guide for service commands and known limitations.
+| Stage | Work carried out |
+| --- | --- |
+| Data collection | Five-camera simulation setup, with three apple colours and three coloured blocks. |
+| Dataset analysis | Analysed a session of 15,391 frames at 1280 × 720: camera and class distributions, duplicates, object scale, texture, mask geometry and spatial distribution. |
+| Data ingestion | Worked on image-mask preparation, exact and near-duplicate handling, dataset splitting and segmentation labels. |
+| Model selection | Considered a 640-pixel long edge based on object-size projections and selected YOLO26n-seg as a lightweight multiscale candidate. Investigated cumulative strides, FPN/PAN feature fusion and receptive fields. |
+| Training and evaluation | Fine-tuned the instance segmentation model and evaluated the initial predictions using a normalized confusion matrix. |
+
+**Key findings:** 12,842 frames were flagged as potential near duplicates. The object-scale analysis suggested that smaller corner-camera objects need finer feature representations. The initial model also revealed class confusion between green and yellow apples, motivating further data and model evaluation.
+
+[**Read the dataset analysis, preprocessing, model-selection reasoning and training results →**](docs/MLOps_Analysis_Report.md)
+
+## Phase 3 — Learned perception integration (next step)
+
+The next step is to integrate the trained segmentation model into the existing ROS 2 pipeline, mapping predicted masks back to the original RGB-D frame for 3D localization.
+
+```text
+RGB image → YOLO26n-seg → Instance masks
+                           + Aligned depth and camera intrinsics
+                           → Object point clouds → TF2 → MoveIt 2
+```
+
+The learned model has been trained and evaluated offline; it is not yet integrated into the ROS runtime. I am also working towards reliable scene-level validation, collision-aware planning and quantitative grasp evaluation.
 
 ## Documentation
 
 | Guide | Contents |
 | --- | --- |
-| [Setup and usage](docs/SETUP_AND_USAGE.md) | Build, launch, dataset recording, motion commands and limitations |
-| [ROS interfaces](docs/ROS_INTERFACES.md) | Package map, camera topics, perception messages and services |
+| [MLOps analysis report](docs/MLOps_Analysis_Report.md) | Dataset analysis, preprocessing decisions, architecture reasoning and initial results |
+| [Setup and usage](docs/SETUP_AND_USAGE.md) | Build, launch, camera recording and pick commands for the existing baseline |
+| [ROS interfaces](docs/ROS_INTERFACES.md) | Packages, topics, messages and services |
 | [Motion package](src/roboarm_motion/README.md) | MoveIt configuration and motion interface |
-| [MLOps analysis](docs/MLOps_Analysis_Report.md) | Dataset characteristics, preprocessing decisions and initial model evaluation |
 | [Development notes](docs/development-notes.md) | Earlier experiments and project history |
-
-## Current limitations
-
-The pick routine is experimental: collision-scene integration, contact feedback, reliable grasp selection and quantitative task evaluation remain incomplete. Learned instance segmentation has not yet been integrated into the ROS runtime.
