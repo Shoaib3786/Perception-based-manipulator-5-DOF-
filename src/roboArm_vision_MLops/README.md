@@ -8,9 +8,8 @@ Computer-vision pipeline within the RoboArm ROS 2 workspace.
 source ~/ros2_projects/roboArm_rosws/src/roboArm_vision_MLops/activate.sh
 ```
 
-`.venv` links to the existing RoboArm environment at `~/py_venv/ros2_roboArm_pyvenv`. There was no virtual environment directly inside the ROS workspace. This reuses the environment already used for RoboArm, including its ROS system packages and inherited ROS paths. NumPy is kept below 2 and OpenCV below 4.12 to preserve compatibility with existing ROS binary packages. PyTorch/torchvision use CPU wheels; no GPU training configuration has been made. See https://docs.pytorch.org/get-started/locally/ .
+`.venv` links to the existing RoboArm environment at `~/py_venv/ros2_roboArm_pyvenv`. There was no virtual environment directly inside the ROS workspace. This reuses the environment already used for RoboArm, including its ROS system packages and inherited ROS paths. NumPy is kept below 2 and OpenCV below 4.12 to preserve compatibility with existing ROS binary packages.
 
-Installed libraries and versions are recorded in `requirements.txt`. `requirents.txt` provides the requested alternate spelling. `glob`, `pathlib`, `json`, `datetime` and `zoneinfo` are Python standard-library modules and require no pip package.
 
 ## Capture layout
 
@@ -25,9 +24,15 @@ dataset/
         └── manifest.jsonl
 ```
 
-Press `p` to arm collection. Each detected joint or visible scene change can
-save up to five synchronized pairs per camera, or 25 pairs across five cameras.
-The per-camera session limits still apply. Press `q` to stop collecting.
+**Terminal-1 Gazebo starts with all 5-camera**
+```bash
+ros2 launch roboarm_urdf_description gazebo.launch.py enable_cameras:=true record_dataset:=false image_width:=1280 image_height:=720
+```
+
+**Terminal-2 Start Images collection:**
+```bash
+python collect_gazebo.py
+```
 
 Run `raw_dataAnalysis.py` before `process_data_duplicates.py` in
 `data_Ingestion_pipeline/`. Each session's `nearduplicates_data/` contains
