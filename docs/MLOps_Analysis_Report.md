@@ -134,7 +134,7 @@ My requirements are multiscale feature extraction for smaller objects and access
 
 ## Initial training results
 
-![ Normalized YOLO26n-seg confusion matrix ](docs/confusion-matrix.png)
+![ Normalized YOLO26n-seg confusion matrix ](confusion-matrix.png)
 
 The normalized confusion matrix is organized with true classes as columns and predicted classes as rows. These diagonal matching rates are not mask IoU or mAP.
 
