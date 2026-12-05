@@ -149,8 +149,10 @@ The normalized confusion matrix is organized with true classes as columns and pr
 
 ## Limitations and next steps
 
-The original report identifies possible data leakage from splitting related observations; the split has not been independently audited. Green/yellow apple and pink-box failures need manual investigation. Evaluate per-class and per-camera mask AP, boundary quality, 3D position error and inference latency on independent scenes before deploying the learned model.
+1. The report identifies possible data leakage, since I performed handling & retaining of duplicates and then performing train, test split. Thus its required to investigate over the issue of Green apple, yellow apple and pink-box failures by first checking the class distribution after handling the duplicates and then investigating their class labels and their associated images.
 
-The CNN model has been trained and evaluated offline as the next phase of the project after the classical HSV approach. The HSV implementation remains available in ROS 2 as a baseline while learned instance segmentation integration and grasp evaluation are developed.
+2. Model couldn't able to train on local system, hence there is hardware limitation of choosing and training the model for my local system, but did performed training on cloud (uploaded the .pynb file)
 
-*Figure numbering follows the original analysis report. Figures are referenced through relative paths under `docs/assets/dataset-analysis/`.*
+3. For the model to retain its past learning, its important to retain some old dataset along with the new ones, but in our implementation we didn't performed that part.
+
+*Figure numbering follows the original analysis report. Figures are referenced through relative paths under `docs/`.*
