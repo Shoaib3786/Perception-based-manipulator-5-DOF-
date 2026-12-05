@@ -31,6 +31,8 @@ The source report references `dataset_analysis/sessionID_2026-11-17_12-00-00/raw
 
 ## Figure 1 — Image distributions
 
+![ Figure 1 — Camera and class distributions ](assets/dataset-analysis/figure-1-image-distributions.png)
+
 **Why I measured it.** To understand the distribution of frames by class ID and camera.
 
 | Camera | Frames |
@@ -45,6 +47,8 @@ Camera5 supplies all 1,562 background-only frames. The focus-camera plots show a
 **What I would do with the raw data.** Keep background frames as valid zero-object examples. Check camera and class distributions jointly when creating splits and keep related scenes together.
 
 ## Figure 2 — Duplicate and camera distributions
+
+![ Figure 2 — Duplicate and camera distributions ](assets/dataset-analysis/figure-2-duplicate-distributions.png)
 
 **Why I measured it.** Since I collected images from five cameras, repeated views are likely. Identical or nearly identical observations across training, validation and test splits can cause data leakage and misleading evaluation results. Excessive redundancy also reduces the useful diversity of the training data.
 
@@ -67,11 +71,15 @@ The percentages are proposed independent retention rates, not experimentally val
 
 ## Figure 3 — Resolution by class
 
+![ Figure 3 — Image resolution by class ](assets/dataset-analysis/figure-3-resolution-by-class.png)
+
 **Why I measured it.** To check whether particular classes are associated with different image dimensions and might be affected differently during preprocessing.
 
 Every class in the focus-camera graph belongs to the same 1280 × 720 series. Taller bars indicate more class-presence observations, not higher resolution. The manifest contains 3,591 pink-box and 2,864 purple-box observations across all cameras.
 
 ## Figure 5 — Object characteristics
+
+![ Figure 5 — Object area, shape and resize projections ](assets/dataset-analysis/figure-5-object-characteristics.png)
 
 **Why I measured it.** Object area, relative area, bounding-box aspect ratio, projected short-side distributions and foreground Laplacian variance help me estimate how much spatial and appearance information is available. The aim is to select a candidate input resolution that reduces computation without significantly losing object boundaries or useful surrounding context.
 
@@ -102,6 +110,8 @@ These are spatial estimates, not a hard detection threshold. They motivate finer
 
 ## Figure 6 — Object positions
 
+![ Figure 6 — Object-position heatmaps ](assets/dataset-analysis/figure-6-object-positions.png)
+
 **Why I measured it.** I divide each image into a 20 × 20 grid and count measurable mask centres. This shows spatial coverage and helps evaluate whether cropping can preserve object details better than downsampling.
 
 **What the graph shows.** Rows correspond to cameras and columns to object classes. Bright cells indicate more observations. Camera3 green-apple observations peak slightly above and left of centre, while camera5 peaks near the bottom centre. Fixed-camera observations are concentrated in small regions, whereas the wrist view is more varied. The heatmaps include only frames with measurable individual geometry.
@@ -124,6 +134,8 @@ My requirements are multiscale feature extraction for smaller objects and access
 
 ## Initial training results
 
+![ Normalized YOLO26n-seg confusion matrix ](assets/dataset-analysis/confusion-matrix.png)
+
 The normalized confusion matrix is organized with true classes as columns and predicted classes as rows. These diagonal matching rates are not mask IoU or mAP.
 
 | Class | Correctly matched | Main problem |
@@ -141,4 +153,4 @@ The original report identifies possible data leakage from splitting related obse
 
 The CNN model has been trained and evaluated offline as the next phase of the project after the classical HSV approach. The HSV implementation remains available in ROS 2 as a baseline while learned instance segmentation integration and grasp evaluation are developed.
 
-*This Markdown version preserves the numerical findings and reasoning from the original report. Original figure images are not yet included in this repository; the figure sections retain their original numbering and textual findings.*
+*Figure numbering follows the original analysis report. Figures are referenced through relative paths under `docs/assets/dataset-analysis/`.*
