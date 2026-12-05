@@ -162,11 +162,14 @@ Keep the nodes running until the action result arrives. Closing its terminal is 
 ### Optional tools
 
 **1. To Collect images of the objects on the table for Dataset generation**, in a separate session close all gazebo simulations and run the below command. It also has custom image size argument for user defined image size capturing for testing with different pretrained models.
+**On Terminal-1**
 ```bash
-ros2 launch roboarm_urdf_description gazebo.launch.py \
-  enable_cameras:=true record_dataset:=true \
-  image_width:=1280 image_height:=720 \
-  dataset_dir:="$PWD/dataset"
+ros2 launch roboarm_urdf_description gazebo.launch.py enable_cameras:=true record_dataset:=false image_width:=1280 image_height:=720
+```
+
+**On Terminal-2**
+```bash
+python collect_gazebo.py
 ```
 
 **2. Control robot joints using keyboard keys** in a separate session with Gazebo running:
