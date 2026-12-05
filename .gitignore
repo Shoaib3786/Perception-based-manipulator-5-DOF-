@@ -22,3 +22,9 @@ venv/
 /dataset/
 
 013_apple_berkeley*
+
+
+~/ros2_projects/roboArm_rosws/src/roboArm_vision_MLops/dataset/
+~/ros2_projects/roboArm_rosws/src/roboArm_vision_MLops/model_Training_pipeline/
+
+

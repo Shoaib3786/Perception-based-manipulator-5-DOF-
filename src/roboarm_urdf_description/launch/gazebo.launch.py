@@ -16,6 +16,7 @@ from launch_ros.actions import Node
 from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable, IncludeLaunchDescription, OpaqueFunction
 from launch.substitutions import Command, LaunchConfiguration
 from launch.conditions import IfCondition
+from copy import deepcopy
 import tempfile
 import xml.etree.ElementTree as ET
 from launch.actions import RegisterEventHandler
@@ -51,7 +52,8 @@ def generate_launch_description():
         # command() - run shell commands at launch, xacro is the shell command that need xacro file to convert into urdf xml string this is given as OUTPUT
         Command(["xacro ", LaunchConfiguration("model"),
                  " image_width:=", LaunchConfiguration('image_width'),
-                 " image_height:=", LaunchConfiguration('image_height')]), # LaunchConfiguration() it is used to access the CLI varaible created by DeclareLaunchArgument --> that is, it takes the path of xacro file.
+                 " image_height:=", LaunchConfiguration('image_height'),
+                 " enable_dataset_segmentation:=", LaunchConfiguration('enable_cameras')]), # LaunchConfiguration() it is used to access the CLI varaible created by DeclareLaunchArgument --> that is, it takes the path of xacro file.
         value_type=str
     )   #it converts xacro file to pure urdf file
 
@@ -128,9 +130,19 @@ def generate_launch_description():
             tree = ET.parse(world_path)
             template = ET.parse(os.path.join(robot_description_dir, 'config', 'table_cameras.sdf'))
             for camera in template.getroot().find('world').findall('model'):
-                image = camera.find('link/sensor/camera/image')
+                link = camera.find('link')
+                rgb_sensor = link.find('sensor')
+                image = rgb_sensor.find('camera/image')
                 image.find('width').text = str(width)
                 image.find('height').text = str(height)
+                # Reuse the RGB sensor's pose, projection, clipping and cadence.
+                segmentation = deepcopy(rgb_sensor)
+                name = rgb_sensor.get('name')
+                segmentation.set('name', name + '_segmentation')
+                segmentation.set('type', 'segmentation')
+                segmentation.find('topic').text = f'/roboarm/{name}/panoptic'
+                ET.SubElement(segmentation.find('camera'), 'segmentation_type').text = 'instance'
+                link.append(segmentation)
                 tree.getroot().find('world').append(camera)
             with tempfile.NamedTemporaryFile(suffix='.sdf', prefix='roboarm-cameras-', delete=False) as stream:
                 tree.write(stream, encoding='utf-8', xml_declaration=True)

@@ -1,0 +1,42 @@
+# Relative paths are resolved from this YAML file.
+dataset_dir: ../dataset
+# --smoke-test uses this limit and a temporary output directory by default.
+smoke_test_limit: 5
+timezone: Europe/Berlin
+jpeg_quality: 95
+cameras:
+  camera1: {sensor: camera1, model: table_camera1, topic: /camera1/image_raw, labels_topic: /roboarm/camera1/labels_map, limit: 500}
+  camera2: {sensor: camera2, model: table_camera2, topic: /camera2/image_raw, labels_topic: /roboarm/camera2/labels_map, limit: 500}
+  camera3: {sensor: camera3, model: table_camera3, topic: /camera3/image_raw, labels_topic: /roboarm/camera3/labels_map, limit: 500}
+  camera4: {sensor: camera4, model: table_camera4, topic: /camera4/image_raw, labels_topic: /roboarm/camera4/labels_map, limit: 500}
+  camera5: {sensor: camera, link: camera_link, sensor_type: rgbd_camera, topic: /camera/color/image_raw, labels_topic: /roboarm/camera5/labels_map, limit: 500}
+# Class IDs match the native labels in perception_world2.sdf.
+classes:
+  0: {name: Background_images}
+  1: {name: Pink_box}
+  2: {name: Yellow_apple}
+  3: {name: Red_apple}
+  4: {name: Green_box}
+  5: {name: Purple_box}
+  6: {name: Green_apple}
+
+# Pressing p arms capture. The first state and camera frames form the baseline.
+change_capture:
+  joint_topic: /joint_states
+  joint_position_delta: 0.01  # radians for revolute joints, metres for prismatic joints
+  frames_per_change: 5        # per camera, up to 25 pairs across five cameras
+  cooldown_seconds: 0.8
+  burst_timeout_seconds: 5.0
+  scene_long_edge: 320
+  rgb_pixel_delta: 24
+  scene_changed_fraction: 0.001
+
+# Display colors in OpenCV BGR order. Instance label PNGs keep numeric IDs.
+preview_colors_bgr:
+  0: [0, 0, 0]
+  1: [195, 115, 255]
+  2: [25, 225, 255]
+  3: [35, 40, 240]
+  4: [75, 186, 36]
+  5: [199, 61, 151]
+  6: [45, 202, 158]

@@ -1,0 +1,680 @@
+{
+  "session": "sessionID_2026-11-25_17-55-28",
+  "combined_index": "/home/shoaib-ubuntu/ros2_projects/roboArm_rosws/src/roboArm_vision_MLops/dataset/sessionID_2026-11-25_17-55-28/nearduplicates_data/after_nearduplicatesProcess_combined_dataset.jsonl",
+  "raw_pairs": 134,
+  "exact_duplicates_excluded": 0,
+  "exact_duplicate_references": {},
+  "near_duplicate_candidates": 129,
+  "clusters": [
+    {
+      "reference": "sessionID_2026-11-25_17-55-28_camera_000001",
+      "unflagged_references": [
+        "sessionID_2026-11-25_17-55-28_camera_000001"
+      ],
+      "candidates": [
+        "sessionID_2026-11-25_17-55-28_camera_000002",
+        "sessionID_2026-11-25_17-55-28_camera_000003",
+        "sessionID_2026-11-25_17-55-28_camera_000004",
+        "sessionID_2026-11-25_17-55-28_camera_000005",
+        "sessionID_2026-11-25_17-55-28_camera_000006",
+        "sessionID_2026-11-25_17-55-28_camera_000007",
+        "sessionID_2026-11-25_17-55-28_camera_000008",
+        "sessionID_2026-11-25_17-55-28_camera_000009",
+        "sessionID_2026-11-25_17-55-28_camera_000010",
+        "sessionID_2026-11-25_17-55-28_camera_000011",
+        "sessionID_2026-11-25_17-55-28_camera_000012",
+        "sessionID_2026-11-25_17-55-28_camera_000013",
+        "sessionID_2026-11-25_17-55-28_camera_000014",
+        "sessionID_2026-11-25_17-55-28_camera_000015",
+        "sessionID_2026-11-25_17-55-28_camera_000016",
+        "sessionID_2026-11-25_17-55-28_camera_000017",
+        "sessionID_2026-11-25_17-55-28_camera_000018",
+        "sessionID_2026-11-25_17-55-28_camera_000019",
+        "sessionID_2026-11-25_17-55-28_camera_000020",
+        "sessionID_2026-11-25_17-55-28_camera_000021",
+        "sessionID_2026-11-25_17-55-28_camera_000022",
+        "sessionID_2026-11-25_17-55-28_camera_000023",
+        "sessionID_2026-11-25_17-55-28_camera_000024",
+        "sessionID_2026-11-25_17-55-28_camera_000025",
+        "sessionID_2026-11-25_17-55-28_camera_000026",
+        "sessionID_2026-11-25_17-55-28_camera_000027",
+        "sessionID_2026-11-25_17-55-28_camera_000028",
+        "sessionID_2026-11-25_17-55-28_camera_000029",
+        "sessionID_2026-11-25_17-55-28_camera_000030",
+        "sessionID_2026-11-25_17-55-28_camera_000031",
+        "sessionID_2026-11-25_17-55-28_camera_000032",
+        "sessionID_2026-11-25_17-55-28_camera_000033",
+        "sessionID_2026-11-25_17-55-28_camera_000034",
+        "sessionID_2026-11-25_17-55-28_camera_000035",
+        "sessionID_2026-11-25_17-55-28_camera_000036",
+        "sessionID_2026-11-25_17-55-28_camera_000037",
+        "sessionID_2026-11-25_17-55-28_camera_000038",
+        "sessionID_2026-11-25_17-55-28_camera_000039",
+        "sessionID_2026-11-25_17-55-28_camera_000040",
+        "sessionID_2026-11-25_17-55-28_camera_000041",
+        "sessionID_2026-11-25_17-55-28_camera_000042",
+        "sessionID_2026-11-25_17-55-28_camera_000043",
+        "sessionID_2026-11-25_17-55-28_camera_000044",
+        "sessionID_2026-11-25_17-55-28_camera_000045",
+        "sessionID_2026-11-25_17-55-28_camera_000046",
+        "sessionID_2026-11-25_17-55-28_camera_000047",
+        "sessionID_2026-11-25_17-55-28_camera_000048",
+        "sessionID_2026-11-25_17-55-28_camera_000049",
+        "sessionID_2026-11-25_17-55-28_camera_000050",
+        "sessionID_2026-11-25_17-55-28_camera_000051",
+        "sessionID_2026-11-25_17-55-28_camera_000052",
+        "sessionID_2026-11-25_17-55-28_camera_000053",
+        "sessionID_2026-11-25_17-55-28_camera_000054",
+        "sessionID_2026-11-25_17-55-28_camera_000055",
+        "sessionID_2026-11-25_17-55-28_camera_000056",
+        "sessionID_2026-11-25_17-55-28_camera_000057",
+        "sessionID_2026-11-25_17-55-28_camera_000058",
+        "sessionID_2026-11-25_17-55-28_camera_000059",
+        "sessionID_2026-11-25_17-55-28_camera_000060",
+        "sessionID_2026-11-25_17-55-28_camera_000061",
+        "sessionID_2026-11-25_17-55-28_camera_000062",
+        "sessionID_2026-11-25_17-55-28_camera_000063",
+        "sessionID_2026-11-25_17-55-28_camera_000064",
+        "sessionID_2026-11-25_17-55-28_camera_000065",
+        "sessionID_2026-11-25_17-55-28_camera_000066",
+        "sessionID_2026-11-25_17-55-28_camera_000067",
+        "sessionID_2026-11-25_17-55-28_camera_000068",
+        "sessionID_2026-11-25_17-55-28_camera_000069",
+        "sessionID_2026-11-25_17-55-28_camera_000070",
+        "sessionID_2026-11-25_17-55-28_camera_000071",
+        "sessionID_2026-11-25_17-55-28_camera_000072",
+        "sessionID_2026-11-25_17-55-28_camera_000073",
+        "sessionID_2026-11-25_17-55-28_camera_000074",
+        "sessionID_2026-11-25_17-55-28_camera_000075",
+        "sessionID_2026-11-25_17-55-28_camera_000076",
+        "sessionID_2026-11-25_17-55-28_camera_000077",
+        "sessionID_2026-11-25_17-55-28_camera_000078",
+        "sessionID_2026-11-25_17-55-28_camera_000079",
+        "sessionID_2026-11-25_17-55-28_camera_000080",
+        "sessionID_2026-11-25_17-55-28_camera_000081",
+        "sessionID_2026-11-25_17-55-28_camera_000082",
+        "sessionID_2026-11-25_17-55-28_camera_000083",
+        "sessionID_2026-11-25_17-55-28_camera_000084",
+        "sessionID_2026-11-25_17-55-28_camera_000085",
+        "sessionID_2026-11-25_17-55-28_camera_000086",
+        "sessionID_2026-11-25_17-55-28_camera_000087",
+        "sessionID_2026-11-25_17-55-28_camera_000088",
+        "sessionID_2026-11-25_17-55-28_camera_000089",
+        "sessionID_2026-11-25_17-55-28_camera_000090",
+        "sessionID_2026-11-25_17-55-28_camera_000091",
+        "sessionID_2026-11-25_17-55-28_camera_000092",
+        "sessionID_2026-11-25_17-55-28_camera_000093",
+        "sessionID_2026-11-25_17-55-28_camera_000094",
+        "sessionID_2026-11-25_17-55-28_camera_000095",
+        "sessionID_2026-11-25_17-55-28_camera_000096",
+        "sessionID_2026-11-25_17-55-28_camera_000097",
+        "sessionID_2026-11-25_17-55-28_camera_000098",
+        "sessionID_2026-11-25_17-55-28_camera_000099",
+        "sessionID_2026-11-25_17-55-28_camera_000100",
+        "sessionID_2026-11-25_17-55-28_camera_000101",
+        "sessionID_2026-11-25_17-55-28_camera_000102",
+        "sessionID_2026-11-25_17-55-28_camera_000103",
+        "sessionID_2026-11-25_17-55-28_camera_000104",
+        "sessionID_2026-11-25_17-55-28_camera_000105",
+        "sessionID_2026-11-25_17-55-28_camera_000106",
+        "sessionID_2026-11-25_17-55-28_camera_000107",
+        "sessionID_2026-11-25_17-55-28_camera_000108",
+        "sessionID_2026-11-25_17-55-28_camera_000109",
+        "sessionID_2026-11-25_17-55-28_camera_000110",
+        "sessionID_2026-11-25_17-55-28_camera_000111",
+        "sessionID_2026-11-25_17-55-28_camera_000112",
+        "sessionID_2026-11-25_17-55-28_camera_000113",
+        "sessionID_2026-11-25_17-55-28_camera_000114",
+        "sessionID_2026-11-25_17-55-28_camera_000115",
+        "sessionID_2026-11-25_17-55-28_camera_000116",
+        "sessionID_2026-11-25_17-55-28_camera_000117",
+        "sessionID_2026-11-25_17-55-28_camera_000118",
+        "sessionID_2026-11-25_17-55-28_camera_000119",
+        "sessionID_2026-11-25_17-55-28_camera_000120",
+        "sessionID_2026-11-25_17-55-28_camera_000121",
+        "sessionID_2026-11-25_17-55-28_camera_000122",
+        "sessionID_2026-11-25_17-55-28_camera_000123",
+        "sessionID_2026-11-25_17-55-28_camera_000124",
+        "sessionID_2026-11-25_17-55-28_camera_000125",
+        "sessionID_2026-11-25_17-55-28_camera_000126",
+        "sessionID_2026-11-25_17-55-28_camera_000127",
+        "sessionID_2026-11-25_17-55-28_camera_000128",
+        "sessionID_2026-11-25_17-55-28_camera_000129",
+        "sessionID_2026-11-25_17-55-28_camera_000130"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000002",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000003",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000004",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000005",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000006",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000007",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000008",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000009",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000010",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000011",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000012",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000013",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000014",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000015",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000016",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000017",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000018",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000019",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000020",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000021",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000022",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000023",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000024",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000025",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000026",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000027",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000028",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000029",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000030",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000031",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000032",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000033",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000034",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000035",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000036",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000037",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000038",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000039",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000040",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000041",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000042",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000043",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000044",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000045",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000046",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000047",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000048",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000049",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000050",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000051",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000052",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000053",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000054",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000055",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000056",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000057",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000058",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000059",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000060",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000061",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000062",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000063",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000064",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000065",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000066",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000067",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000068",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000069",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000070",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000071",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000072",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000073",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000074",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000075",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000076",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000077",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000078",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000079",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000080",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000081",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000082",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000083",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000084",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000085",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000086",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000087",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000088",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000089",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000090",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000091",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000092",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000093",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000094",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000095",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000096",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000097",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000098",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000099",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000100",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000101",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000102",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000103",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000104",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000105",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000106",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000107",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000108",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000109",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000110",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000111",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000112",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000113",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000114",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000115",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000116",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000117",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000118",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000119",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000120",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000121",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000122",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000123",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000124",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000125",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000126",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000127",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000128",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000129",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-25_17-55-28_camera_000130",
+          "distance": null
+        }
+      ]
+    }
+  ],
+  "foreground_retention_by_camera": {},
+  "background_near_duplicates_retained": 129,
+  "near_duplicate_candidates_retained": 129,
+  "near_duplicate_candidates_excluded": 0,
+  "unflagged_retained": 5,
+  "processed_pairs": 134,
+  "class_distribution": {
+    "0": 130,
+    "1": 4,
+    "2": 4,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4
+  }
+}

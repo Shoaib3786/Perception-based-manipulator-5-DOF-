@@ -1,0 +1,361 @@
+priority_cameras:
+- camera5
+- camera3
+- camera4
+area_sources:
+  gazebo_instance_pixels: 24
+geometry_skipped:
+  binary_mask_cannot_attribute_geometry_per_object: 4
+method: Gazebo instance pixel counts give visible object area; legacy class pixels
+  are area proxies. Geometry uses the binary union only for single-class frames with
+  at most one known instance. Projected short sides assume aspect-ratio-preserving
+  resize without upscaling. Heatmaps use normalized centroids with the origin at the
+  image's upper left.
+metrics_by_camera:
+  "Object area \xB7 pixels":
+    camera1:
+      Green_apple:
+        samples: 1
+        min: 3027.0
+        p10: 3027.0
+        median: 3027.0
+        p90: 3027.0
+        max: 3027.0
+      Green_box:
+        samples: 1
+        min: 5641.0
+        p10: 5641.0
+        median: 5641.0
+        p90: 5641.0
+        max: 5641.0
+      Pink_box:
+        samples: 1
+        min: 2784.0
+        p10: 2784.0
+        median: 2784.0
+        p90: 2784.0
+        max: 2784.0
+      Purple_box:
+        samples: 1
+        min: 4070.0
+        p10: 4070.0
+        median: 4070.0
+        p90: 4070.0
+        max: 4070.0
+      Red_apple:
+        samples: 1
+        min: 2483.0
+        p10: 2483.0
+        median: 2483.0
+        p90: 2483.0
+        max: 2483.0
+      Yellow_apple:
+        samples: 1
+        min: 2190.0
+        p10: 2190.0
+        median: 2190.0
+        p90: 2190.0
+        max: 2190.0
+    camera2:
+      Green_apple:
+        samples: 1
+        min: 2437.0
+        p10: 2437.0
+        median: 2437.0
+        p90: 2437.0
+        max: 2437.0
+      Green_box:
+        samples: 1
+        min: 3253.0
+        p10: 3253.0
+        median: 3253.0
+        p90: 3253.0
+        max: 3253.0
+      Pink_box:
+        samples: 1
+        min: 4385.0
+        p10: 4385.0
+        median: 4385.0
+        p90: 4385.0
+        max: 4385.0
+      Purple_box:
+        samples: 1
+        min: 3478.0
+        p10: 3478.0
+        median: 3478.0
+        p90: 3478.0
+        max: 3478.0
+      Red_apple:
+        samples: 1
+        min: 2957.0
+        p10: 2957.0
+        median: 2957.0
+        p90: 2957.0
+        max: 2957.0
+      Yellow_apple:
+        samples: 1
+        min: 1062.0
+        p10: 1062.0
+        median: 1062.0
+        p90: 1062.0
+        max: 1062.0
+    camera3:
+      Green_apple:
+        samples: 1
+        min: 2100.0
+        p10: 2100.0
+        median: 2100.0
+        p90: 2100.0
+        max: 2100.0
+      Green_box:
+        samples: 1
+        min: 7035.0
+        p10: 7035.0
+        median: 7035.0
+        p90: 7035.0
+        max: 7035.0
+      Pink_box:
+        samples: 1
+        min: 18378.0
+        p10: 18378.0
+        median: 18378.0
+        p90: 18378.0
+        max: 18378.0
+      Purple_box:
+        samples: 1
+        min: 8166.0
+        p10: 8166.0
+        median: 8166.0
+        p90: 8166.0
+        max: 8166.0
+      Red_apple:
+        samples: 1
+        min: 5015.0
+        p10: 5015.0
+        median: 5015.0
+        p90: 5015.0
+        max: 5015.0
+      Yellow_apple:
+        samples: 1
+        min: 5578.0
+        p10: 5578.0
+        median: 5578.0
+        p90: 5578.0
+        max: 5578.0
+    camera4:
+      Green_apple:
+        samples: 1
+        min: 4887.0
+        p10: 4887.0
+        median: 4887.0
+        p90: 4887.0
+        max: 4887.0
+      Green_box:
+        samples: 1
+        min: 18992.0
+        p10: 18992.0
+        median: 18992.0
+        p90: 18992.0
+        max: 18992.0
+      Pink_box:
+        samples: 1
+        min: 11485.0
+        p10: 11485.0
+        median: 11485.0
+        p90: 11485.0
+        max: 11485.0
+      Purple_box:
+        samples: 1
+        min: 10662.0
+        p10: 10662.0
+        median: 10662.0
+        p90: 10662.0
+        max: 10662.0
+      Red_apple:
+        samples: 1
+        min: 2212.0
+        p10: 2212.0
+        median: 2212.0
+        p90: 2212.0
+        max: 2212.0
+      Yellow_apple:
+        samples: 1
+        min: 8184.0
+        p10: 8184.0
+        median: 8184.0
+        p90: 8184.0
+        max: 8184.0
+  "Relative area \xB7 fraction of frame":
+    camera1:
+      Green_apple:
+        samples: 1
+        min: 0.003285
+        p10: 0.003285
+        median: 0.003285
+        p90: 0.003285
+        max: 0.003285
+      Green_box:
+        samples: 1
+        min: 0.006121
+        p10: 0.006121
+        median: 0.006121
+        p90: 0.006121
+        max: 0.006121
+      Pink_box:
+        samples: 1
+        min: 0.003021
+        p10: 0.003021
+        median: 0.003021
+        p90: 0.003021
+        max: 0.003021
+      Purple_box:
+        samples: 1
+        min: 0.004416
+        p10: 0.004416
+        median: 0.004416
+        p90: 0.004416
+        max: 0.004416
+      Red_apple:
+        samples: 1
+        min: 0.002694
+        p10: 0.002694
+        median: 0.002694
+        p90: 0.002694
+        max: 0.002694
+      Yellow_apple:
+        samples: 1
+        min: 0.002376
+        p10: 0.002376
+        median: 0.002376
+        p90: 0.002376
+        max: 0.002376
+    camera2:
+      Green_apple:
+        samples: 1
+        min: 0.002644
+        p10: 0.002644
+        median: 0.002644
+        p90: 0.002644
+        max: 0.002644
+      Green_box:
+        samples: 1
+        min: 0.00353
+        p10: 0.00353
+        median: 0.00353
+        p90: 0.00353
+        max: 0.00353
+      Pink_box:
+        samples: 1
+        min: 0.004758
+        p10: 0.004758
+        median: 0.004758
+        p90: 0.004758
+        max: 0.004758
+      Purple_box:
+        samples: 1
+        min: 0.003774
+        p10: 0.003774
+        median: 0.003774
+        p90: 0.003774
+        max: 0.003774
+      Red_apple:
+        samples: 1
+        min: 0.003209
+        p10: 0.003209
+        median: 0.003209
+        p90: 0.003209
+        max: 0.003209
+      Yellow_apple:
+        samples: 1
+        min: 0.001152
+        p10: 0.001152
+        median: 0.001152
+        p90: 0.001152
+        max: 0.001152
+    camera3:
+      Green_apple:
+        samples: 1
+        min: 0.002279
+        p10: 0.002279
+        median: 0.002279
+        p90: 0.002279
+        max: 0.002279
+      Green_box:
+        samples: 1
+        min: 0.007633
+        p10: 0.007633
+        median: 0.007633
+        p90: 0.007633
+        max: 0.007633
+      Pink_box:
+        samples: 1
+        min: 0.019941
+        p10: 0.019941
+        median: 0.019941
+        p90: 0.019941
+        max: 0.019941
+      Purple_box:
+        samples: 1
+        min: 0.008861
+        p10: 0.008861
+        median: 0.008861
+        p90: 0.008861
+        max: 0.008861
+      Red_apple:
+        samples: 1
+        min: 0.005442
+        p10: 0.005442
+        median: 0.005442
+        p90: 0.005442
+        max: 0.005442
+      Yellow_apple:
+        samples: 1
+        min: 0.006053
+        p10: 0.006053
+        median: 0.006053
+        p90: 0.006053
+        max: 0.006053
+    camera4:
+      Green_apple:
+        samples: 1
+        min: 0.005303
+        p10: 0.005303
+        median: 0.005303
+        p90: 0.005303
+        max: 0.005303
+      Green_box:
+        samples: 1
+        min: 0.020608
+        p10: 0.020608
+        median: 0.020608
+        p90: 0.020608
+        max: 0.020608
+      Pink_box:
+        samples: 1
+        min: 0.012462
+        p10: 0.012462
+        median: 0.012462
+        p90: 0.012462
+        max: 0.012462
+      Purple_box:
+        samples: 1
+        min: 0.011569
+        p10: 0.011569
+        median: 0.011569
+        p90: 0.011569
+        max: 0.011569
+      Red_apple:
+        samples: 1
+        min: 0.0024
+        p10: 0.0024
+        median: 0.0024
+        p90: 0.0024
+        max: 0.0024
+      Yellow_apple:
+        samples: 1
+        min: 0.00888
+        p10: 0.00888
+        median: 0.00888
+        p90: 0.00888
+        max: 0.00888
+position_heatmaps: {}

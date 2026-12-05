@@ -4,6 +4,20 @@
     <xacro:arg name="image_width" default="800"/>
     <xacro:arg name="image_height" default="800"/>
 
+    <xacro:arg name="enable_dataset_segmentation" default="false"/>
+
+    <xacro:macro name="gripper_camera_projection">
+        <horizontal_fov>1.3962634</horizontal_fov>
+        <image>
+            <width>$(arg image_width)</width>
+            <height>$(arg image_height)</height>
+        </image>
+        <clip>
+            <near>0.02</near>
+            <far>500</far>
+        </clip>
+    </xacro:macro>
+
     <!-- CAMERA LINK -->
     <link name="camera_link">
         <visual>
@@ -54,16 +68,7 @@
             <gz_frame_id>camera_link</gz_frame_id>
             <camera>
                 <optical_frame_id>corrected_optical_frame</optical_frame_id>
-                <horizontal_fov>1.3962634</horizontal_fov>
-                <image>
-                    <width>$(arg image_width)</width>
-                    <height>$(arg image_height)</height>
-                    <!-- <format>R8G8B8</format> -->
-                </image>
-                <clip>
-                    <near>0.02</near>
-                    <far>500</far>
-                </clip>
+                <xacro:gripper_camera_projection/>
                 <noise>
                     <type>gaussian</type>
                     <!-- Noise is sampled independently per pixel on each frame.
@@ -75,6 +80,16 @@
             </camera>
         
         </sensor>
+        <xacro:if value="$(arg enable_dataset_segmentation)">
+            <sensor name="camera_segmentation" type="segmentation">
+                <update_rate>30.0</update_rate>
+                <topic>/roboarm/camera5/panoptic</topic>
+                <camera>
+                    <segmentation_type>instance</segmentation_type>
+                    <xacro:gripper_camera_projection/>
+                </camera>
+            </sensor>
+        </xacro:if>
     </gazebo>
 
 </robot>

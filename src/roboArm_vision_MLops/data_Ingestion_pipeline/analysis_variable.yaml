@@ -1,0 +1,40 @@
+# Relative paths are resolved from this YAML file.
+dataset_dir: ../dataset
+dataset_dir2: /home/shoaib-ubuntu/ros2_projects/roboArm_rosws/src/roboArm_vision_MLops/dataset
+analysis_dir: ../dataset_analysis
+
+# Class IDs match the native labels in perception_world2.sdf.
+classes:
+  0: {name: Background_images}
+  1: {name: Pink_box}
+  2: {name: Yellow_apple}
+  3: {name: Red_apple}
+  4: {name: Green_box}
+  5: {name: Purple_box}
+  6: {name: Green_apple}
+
+total_classes: 7
+
+# Review thresholds; scores are measured after resizing the RGB frame's long edge.
+blur:
+  long_edge: 512
+  laplacian_variance_below: 35
+
+# Compare recent frames from the same camera and class set.
+near_duplicates:
+  window: 12
+  thumbnail_long_edge: 320
+  max_rgb_mae: 3.0
+  max_foreground_rgb_mae: 8.0
+  min_mask_iou: 0.90
+
+# Gripper view and the two corner cameras on the positive-X side of the table.
+object_focus_cameras: [camera5, camera3, camera4]
+
+# Share of flagged object-containing pairs retained per camera, rounded up.
+near_duplicate_retention:
+  camera1: 0.15
+  camera2: 0.15
+  camera3: 0.30
+  camera4: 0.30
+  camera5: 0.40

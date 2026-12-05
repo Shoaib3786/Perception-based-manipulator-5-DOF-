@@ -1,0 +1,930 @@
+method: Whole-frame grayscale metrics by manifest class. Background metrics use black
+  mask pixels. The sharpness and noise statistics are proxies and depend on texture
+  and capture conditions.
+priority_cameras:
+- camera5
+- camera3
+- camera4
+focus_camera_metrics:
+  "Blur score \xB7 Laplacian variance":
+    "camera3 \xB7 Green_apple":
+      samples: 26
+      min: 111.897095
+      p10: 111.989021
+      median: 118.840744
+      p90: 182.360634
+      max: 184.561111
+    "camera3 \xB7 Green_box":
+      samples: 26
+      min: 111.897095
+      p10: 111.989021
+      median: 118.840744
+      p90: 182.360634
+      max: 184.561111
+    "camera3 \xB7 Pink_box":
+      samples: 26
+      min: 111.897095
+      p10: 111.989021
+      median: 118.840744
+      p90: 182.360634
+      max: 184.561111
+    "camera3 \xB7 Purple_box":
+      samples: 26
+      min: 111.897095
+      p10: 111.989021
+      median: 118.840744
+      p90: 182.360634
+      max: 184.561111
+    "camera3 \xB7 Red_apple":
+      samples: 26
+      min: 111.897095
+      p10: 111.989021
+      median: 118.840744
+      p90: 182.360634
+      max: 184.561111
+    "camera3 \xB7 Yellow_apple":
+      samples: 26
+      min: 111.897095
+      p10: 111.989021
+      median: 118.840744
+      p90: 182.360634
+      max: 184.561111
+    "camera4 \xB7 Green_apple":
+      samples: 24
+      min: 106.031525
+      p10: 107.078146
+      median: 117.714478
+      p90: 152.102715
+      max: 155.373566
+    "camera4 \xB7 Green_box":
+      samples: 24
+      min: 106.031525
+      p10: 107.078146
+      median: 117.714478
+      p90: 152.102715
+      max: 155.373566
+    "camera4 \xB7 Pink_box":
+      samples: 24
+      min: 106.031525
+      p10: 107.078146
+      median: 117.714478
+      p90: 152.102715
+      max: 155.373566
+    "camera4 \xB7 Purple_box":
+      samples: 24
+      min: 106.031525
+      p10: 107.078146
+      median: 117.714478
+      p90: 152.102715
+      max: 155.373566
+    "camera4 \xB7 Red_apple":
+      samples: 24
+      min: 106.031525
+      p10: 107.078146
+      median: 117.714478
+      p90: 152.102715
+      max: 155.373566
+    "camera4 \xB7 Yellow_apple":
+      samples: 24
+      min: 106.031525
+      p10: 107.078146
+      median: 117.714478
+      p90: 152.102715
+      max: 155.373566
+    "camera5 \xB7 Background_images":
+      samples: 20
+      min: 272.866516
+      p10: 272.948074
+      median: 278.501617
+      p90: 288.575708
+      max: 288.74823
+    "camera5 \xB7 Green_apple":
+      samples: 15
+      min: 253.349838
+      p10: 253.422394
+      median: 267.780273
+      p90: 268.809009
+      max: 268.868286
+    "camera5 \xB7 Green_box":
+      samples: 15
+      min: 253.349838
+      p10: 253.422394
+      median: 267.780273
+      p90: 268.809009
+      max: 268.868286
+    "camera5 \xB7 Pink_box":
+      samples: 10
+      min: 267.762024
+      p10: 267.773175
+      median: 268.265778
+      p90: 268.858179
+      max: 268.868286
+    "camera5 \xB7 Purple_box":
+      samples: 15
+      min: 253.349838
+      p10: 253.422394
+      median: 267.780273
+      p90: 268.809009
+      max: 268.868286
+    "camera5 \xB7 Red_apple":
+      samples: 10
+      min: 267.762024
+      p10: 267.773175
+      median: 268.265778
+      p90: 268.858179
+      max: 268.868286
+    "camera5 \xB7 Yellow_apple":
+      samples: 15
+      min: 253.349838
+      p10: 253.422394
+      median: 267.780273
+      p90: 268.809009
+      max: 268.868286
+  "Brightness \xB7 mean grayscale":
+    "camera3 \xB7 Green_apple":
+      samples: 26
+      min: 162.212784
+      p10: 162.230726
+      median: 164.050329
+      p90: 164.743206
+      max: 164.795795
+    "camera3 \xB7 Green_box":
+      samples: 26
+      min: 162.212784
+      p10: 162.230726
+      median: 164.050329
+      p90: 164.743206
+      max: 164.795795
+    "camera3 \xB7 Pink_box":
+      samples: 26
+      min: 162.212784
+      p10: 162.230726
+      median: 164.050329
+      p90: 164.743206
+      max: 164.795795
+    "camera3 \xB7 Purple_box":
+      samples: 26
+      min: 162.212784
+      p10: 162.230726
+      median: 164.050329
+      p90: 164.743206
+      max: 164.795795
+    "camera3 \xB7 Red_apple":
+      samples: 26
+      min: 162.212784
+      p10: 162.230726
+      median: 164.050329
+      p90: 164.743206
+      max: 164.795795
+    "camera3 \xB7 Yellow_apple":
+      samples: 26
+      min: 162.212784
+      p10: 162.230726
+      median: 164.050329
+      p90: 164.743206
+      max: 164.795795
+    "camera4 \xB7 Green_apple":
+      samples: 24
+      min: 163.456425
+      p10: 163.488326
+      median: 165.324539
+      p90: 165.891127
+      max: 165.932301
+    "camera4 \xB7 Green_box":
+      samples: 24
+      min: 163.456425
+      p10: 163.488326
+      median: 165.324539
+      p90: 165.891127
+      max: 165.932301
+    "camera4 \xB7 Pink_box":
+      samples: 24
+      min: 163.456425
+      p10: 163.488326
+      median: 165.324539
+      p90: 165.891127
+      max: 165.932301
+    "camera4 \xB7 Purple_box":
+      samples: 24
+      min: 163.456425
+      p10: 163.488326
+      median: 165.324539
+      p90: 165.891127
+      max: 165.932301
+    "camera4 \xB7 Red_apple":
+      samples: 24
+      min: 163.456425
+      p10: 163.488326
+      median: 165.324539
+      p90: 165.891127
+      max: 165.932301
+    "camera4 \xB7 Yellow_apple":
+      samples: 24
+      min: 163.456425
+      p10: 163.488326
+      median: 165.324539
+      p90: 165.891127
+      max: 165.932301
+    "camera5 \xB7 Background_images":
+      samples: 20
+      min: 181.792614
+      p10: 181.793239
+      median: 196.66464
+      p90: 196.901939
+      max: 196.904667
+    "camera5 \xB7 Green_apple":
+      samples: 15
+      min: 138.316723
+      p10: 138.316909
+      median: 144.5158
+      p90: 148.315479
+      max: 148.316681
+    "camera5 \xB7 Green_box":
+      samples: 15
+      min: 138.316723
+      p10: 138.316909
+      median: 144.5158
+      p90: 148.315479
+      max: 148.316681
+    "camera5 \xB7 Pink_box":
+      samples: 10
+      min: 138.316723
+      p10: 138.316881
+      median: 141.416481
+      p90: 144.516034
+      max: 144.516899
+    "camera5 \xB7 Purple_box":
+      samples: 15
+      min: 138.316723
+      p10: 138.316909
+      median: 144.5158
+      p90: 148.315479
+      max: 148.316681
+    "camera5 \xB7 Red_apple":
+      samples: 10
+      min: 138.316723
+      p10: 138.316881
+      median: 141.416481
+      p90: 144.516034
+      max: 144.516899
+    "camera5 \xB7 Yellow_apple":
+      samples: 15
+      min: 138.316723
+      p10: 138.316909
+      median: 144.5158
+      p90: 148.315479
+      max: 148.316681
+  "Noise proxy \xB7 flat-region residual":
+    "camera3 \xB7 Green_apple":
+      samples: 26
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera3 \xB7 Green_box":
+      samples: 26
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera3 \xB7 Pink_box":
+      samples: 26
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera3 \xB7 Purple_box":
+      samples: 26
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera3 \xB7 Red_apple":
+      samples: 26
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera3 \xB7 Yellow_apple":
+      samples: 26
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera4 \xB7 Green_apple":
+      samples: 24
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera4 \xB7 Green_box":
+      samples: 24
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera4 \xB7 Pink_box":
+      samples: 24
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera4 \xB7 Purple_box":
+      samples: 24
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera4 \xB7 Red_apple":
+      samples: 24
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera4 \xB7 Yellow_apple":
+      samples: 24
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.0
+    "camera5 \xB7 Background_images":
+      samples: 20
+      min: 0.596516
+      p10: 0.596516
+      median: 0.599411
+      p90: 0.602307
+      max: 0.602307
+    "camera5 \xB7 Green_apple":
+      samples: 15
+      min: 0.596516
+      p10: 0.596516
+      median: 0.602307
+      p90: 0.602307
+      max: 0.602307
+    "camera5 \xB7 Green_box":
+      samples: 15
+      min: 0.596516
+      p10: 0.596516
+      median: 0.602307
+      p90: 0.602307
+      max: 0.602307
+    "camera5 \xB7 Pink_box":
+      samples: 10
+      min: 0.596516
+      p10: 0.596516
+      median: 0.602307
+      p90: 0.602307
+      max: 0.602307
+    "camera5 \xB7 Purple_box":
+      samples: 15
+      min: 0.596516
+      p10: 0.596516
+      median: 0.602307
+      p90: 0.602307
+      max: 0.602307
+    "camera5 \xB7 Red_apple":
+      samples: 10
+      min: 0.596516
+      p10: 0.596516
+      median: 0.602307
+      p90: 0.602307
+      max: 0.602307
+    "camera5 \xB7 Yellow_apple":
+      samples: 15
+      min: 0.596516
+      p10: 0.596516
+      median: 0.602307
+      p90: 0.602307
+      max: 0.602307
+  Background edge fraction:
+    "camera3 \xB7 Green_apple":
+      samples: 26
+      min: 0.006302
+      p10: 0.006307
+      median: 0.006431
+      p90: 0.008124
+      max: 0.008163
+    "camera3 \xB7 Green_box":
+      samples: 26
+      min: 0.006302
+      p10: 0.006307
+      median: 0.006431
+      p90: 0.008124
+      max: 0.008163
+    "camera3 \xB7 Pink_box":
+      samples: 26
+      min: 0.006302
+      p10: 0.006307
+      median: 0.006431
+      p90: 0.008124
+      max: 0.008163
+    "camera3 \xB7 Purple_box":
+      samples: 26
+      min: 0.006302
+      p10: 0.006307
+      median: 0.006431
+      p90: 0.008124
+      max: 0.008163
+    "camera3 \xB7 Red_apple":
+      samples: 26
+      min: 0.006302
+      p10: 0.006307
+      median: 0.006431
+      p90: 0.008124
+      max: 0.008163
+    "camera3 \xB7 Yellow_apple":
+      samples: 26
+      min: 0.006302
+      p10: 0.006307
+      median: 0.006431
+      p90: 0.008124
+      max: 0.008163
+    "camera4 \xB7 Green_apple":
+      samples: 24
+      min: 0.006453
+      p10: 0.006495
+      median: 0.006998
+      p90: 0.008319
+      max: 0.008506
+    "camera4 \xB7 Green_box":
+      samples: 24
+      min: 0.006453
+      p10: 0.006495
+      median: 0.006998
+      p90: 0.008319
+      max: 0.008506
+    "camera4 \xB7 Pink_box":
+      samples: 24
+      min: 0.006453
+      p10: 0.006495
+      median: 0.006998
+      p90: 0.008319
+      max: 0.008506
+    "camera4 \xB7 Purple_box":
+      samples: 24
+      min: 0.006453
+      p10: 0.006495
+      median: 0.006998
+      p90: 0.008319
+      max: 0.008506
+    "camera4 \xB7 Red_apple":
+      samples: 24
+      min: 0.006453
+      p10: 0.006495
+      median: 0.006998
+      p90: 0.008319
+      max: 0.008506
+    "camera4 \xB7 Yellow_apple":
+      samples: 24
+      min: 0.006453
+      p10: 0.006495
+      median: 0.006998
+      p90: 0.008319
+      max: 0.008506
+    "camera5 \xB7 Background_images":
+      samples: 20
+      min: 0.007969
+      p10: 0.007973
+      median: 0.007978
+      p90: 0.009323
+      max: 0.009327
+    "camera5 \xB7 Green_apple":
+      samples: 15
+      min: 0.00931
+      p10: 0.009325
+      median: 0.009446
+      p90: 0.009685
+      max: 0.009689
+    "camera5 \xB7 Green_box":
+      samples: 15
+      min: 0.00931
+      p10: 0.009325
+      median: 0.009446
+      p90: 0.009685
+      max: 0.009689
+    "camera5 \xB7 Pink_box":
+      samples: 10
+      min: 0.00931
+      p10: 0.009321
+      median: 0.009386
+      p90: 0.009446
+      max: 0.00945
+    "camera5 \xB7 Purple_box":
+      samples: 15
+      min: 0.00931
+      p10: 0.009325
+      median: 0.009446
+      p90: 0.009685
+      max: 0.009689
+    "camera5 \xB7 Red_apple":
+      samples: 10
+      min: 0.00931
+      p10: 0.009321
+      median: 0.009386
+      p90: 0.009446
+      max: 0.00945
+    "camera5 \xB7 Yellow_apple":
+      samples: 15
+      min: 0.00931
+      p10: 0.009325
+      median: 0.009446
+      p90: 0.009685
+      max: 0.009689
+  "Background texture \xB7 Laplacian variance":
+    "camera3 \xB7 Green_apple":
+      samples: 26
+      min: 98.026751
+      p10: 98.121588
+      median: 105.191251
+      p90: 170.731517
+      max: 173.001981
+    "camera3 \xB7 Green_box":
+      samples: 26
+      min: 98.026751
+      p10: 98.121588
+      median: 105.191251
+      p90: 170.731517
+      max: 173.001981
+    "camera3 \xB7 Pink_box":
+      samples: 26
+      min: 98.026751
+      p10: 98.121588
+      median: 105.191251
+      p90: 170.731517
+      max: 173.001981
+    "camera3 \xB7 Purple_box":
+      samples: 26
+      min: 98.026751
+      p10: 98.121588
+      median: 105.191251
+      p90: 170.731517
+      max: 173.001981
+    "camera3 \xB7 Red_apple":
+      samples: 26
+      min: 98.026751
+      p10: 98.121588
+      median: 105.191251
+      p90: 170.731517
+      max: 173.001981
+    "camera3 \xB7 Yellow_apple":
+      samples: 26
+      min: 98.026751
+      p10: 98.121588
+      median: 105.191251
+      p90: 170.731517
+      max: 173.001981
+    "camera4 \xB7 Green_apple":
+      samples: 24
+      min: 94.151075
+      p10: 95.238512
+      median: 106.28971
+      p90: 142.019255
+      max: 145.417687
+    "camera4 \xB7 Green_box":
+      samples: 24
+      min: 94.151075
+      p10: 95.238512
+      median: 106.28971
+      p90: 142.019255
+      max: 145.417687
+    "camera4 \xB7 Pink_box":
+      samples: 24
+      min: 94.151075
+      p10: 95.238512
+      median: 106.28971
+      p90: 142.019255
+      max: 145.417687
+    "camera4 \xB7 Purple_box":
+      samples: 24
+      min: 94.151075
+      p10: 95.238512
+      median: 106.28971
+      p90: 142.019255
+      max: 145.417687
+    "camera4 \xB7 Red_apple":
+      samples: 24
+      min: 94.151075
+      p10: 95.238512
+      median: 106.28971
+      p90: 142.019255
+      max: 145.417687
+    "camera4 \xB7 Yellow_apple":
+      samples: 24
+      min: 94.151075
+      p10: 95.238512
+      median: 106.28971
+      p90: 142.019255
+      max: 145.417687
+    "camera5 \xB7 Background_images":
+      samples: 20
+      min: 272.866507
+      p10: 272.948082
+      median: 278.501596
+      p90: 288.575732
+      max: 288.748211
+    "camera5 \xB7 Green_apple":
+      samples: 15
+      min: 234.568347
+      p10: 234.632809
+      median: 237.974306
+      p90: 239.582363
+      max: 239.663267
+    "camera5 \xB7 Green_box":
+      samples: 15
+      min: 234.568347
+      p10: 234.632809
+      median: 237.974306
+      p90: 239.582363
+      max: 239.663267
+    "camera5 \xB7 Pink_box":
+      samples: 10
+      min: 234.568347
+      p10: 234.615034
+      median: 237.121213
+      p90: 239.600571
+      max: 239.663267
+    "camera5 \xB7 Purple_box":
+      samples: 15
+      min: 234.568347
+      p10: 234.632809
+      median: 237.974306
+      p90: 239.582363
+      max: 239.663267
+    "camera5 \xB7 Red_apple":
+      samples: 10
+      min: 234.568347
+      p10: 234.615034
+      median: 237.121213
+      p90: 239.600571
+      max: 239.663267
+    "camera5 \xB7 Yellow_apple":
+      samples: 15
+      min: 234.568347
+      p10: 234.632809
+      median: 237.974306
+      p90: 239.582363
+      max: 239.663267
+blur_thumbnail_long_edge: 512
+metrics:
+  "Blur score \xB7 Laplacian variance":
+    Background_images:
+      samples: 20
+      min: 272.866516
+      p10: 272.948074
+      median: 278.501617
+      p90: 288.575708
+      max: 288.74823
+    Green_apple:
+      samples: 109
+      min: 106.031525
+      p10: 112.034352
+      median: 155.373566
+      p90: 253.524969
+      max: 268.868286
+    Green_box:
+      samples: 109
+      min: 106.031525
+      p10: 112.034352
+      median: 155.373566
+      p90: 253.524969
+      max: 268.868286
+    Pink_box:
+      samples: 104
+      min: 106.031525
+      p10: 111.9842
+      median: 155.001793
+      p90: 243.162354
+      max: 268.868286
+    Purple_box:
+      samples: 109
+      min: 106.031525
+      p10: 112.034352
+      median: 155.373566
+      p90: 253.524969
+      max: 268.868286
+    Red_apple:
+      samples: 104
+      min: 106.031525
+      p10: 111.9842
+      median: 155.001793
+      p90: 243.162354
+      max: 268.868286
+    Yellow_apple:
+      samples: 109
+      min: 106.031525
+      p10: 112.034352
+      median: 155.373566
+      p90: 253.524969
+      max: 268.868286
+  "Brightness \xB7 mean grayscale":
+    Background_images:
+      samples: 20
+      min: 181.792614
+      p10: 181.793239
+      median: 196.66464
+      p90: 196.901939
+      max: 196.904667
+    Green_apple:
+      samples: 109
+      min: 125.866558
+      p10: 127.689375
+      median: 148.313473
+      p90: 165.666549
+      max: 165.932301
+    Green_box:
+      samples: 109
+      min: 125.866558
+      p10: 127.689375
+      median: 148.313473
+      p90: 165.666549
+      max: 165.932301
+    Pink_box:
+      samples: 104
+      min: 125.866558
+      p10: 127.682111
+      median: 144.515869
+      p90: 165.676294
+      max: 165.932301
+    Purple_box:
+      samples: 109
+      min: 125.866558
+      p10: 127.689375
+      median: 148.313473
+      p90: 165.666549
+      max: 165.932301
+    Red_apple:
+      samples: 104
+      min: 125.866558
+      p10: 127.682111
+      median: 144.515869
+      p90: 165.676294
+      max: 165.932301
+    Yellow_apple:
+      samples: 109
+      min: 125.866558
+      p10: 127.689375
+      median: 148.313473
+      p90: 165.666549
+      max: 165.932301
+  "Noise proxy \xB7 flat-region residual":
+    Background_images:
+      samples: 20
+      min: 0.596516
+      p10: 0.596516
+      median: 0.599411
+      p90: 0.602307
+      max: 0.602307
+    Green_apple:
+      samples: 109
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.596516
+      max: 0.602307
+    Green_box:
+      samples: 109
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.596516
+      max: 0.602307
+    Pink_box:
+      samples: 104
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.602307
+    Purple_box:
+      samples: 109
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.596516
+      max: 0.602307
+    Red_apple:
+      samples: 104
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.0
+      max: 0.602307
+    Yellow_apple:
+      samples: 109
+      min: 0.0
+      p10: 0.0
+      median: 0.0
+      p90: 0.596516
+      max: 0.602307
+  Background edge fraction:
+    Background_images:
+      samples: 20
+      min: 0.007969
+      p10: 0.007973
+      median: 0.007978
+      p90: 0.009323
+      max: 0.009327
+    Green_apple:
+      samples: 109
+      min: 0.006302
+      p10: 0.006337
+      median: 0.008324
+      p90: 0.010881
+      max: 0.011025
+    Green_box:
+      samples: 109
+      min: 0.006302
+      p10: 0.006337
+      median: 0.008324
+      p90: 0.010881
+      max: 0.011025
+    Pink_box:
+      samples: 104
+      min: 0.006302
+      p10: 0.006337
+      median: 0.008315
+      p90: 0.010883
+      max: 0.011025
+    Purple_box:
+      samples: 109
+      min: 0.006302
+      p10: 0.006337
+      median: 0.008324
+      p90: 0.010881
+      max: 0.011025
+    Red_apple:
+      samples: 104
+      min: 0.006302
+      p10: 0.006337
+      median: 0.008315
+      p90: 0.010883
+      max: 0.011025
+    Yellow_apple:
+      samples: 109
+      min: 0.006302
+      p10: 0.006337
+      median: 0.008324
+      p90: 0.010881
+      max: 0.011025
+  "Background texture \xB7 Laplacian variance":
+    Background_images:
+      samples: 20
+      min: 272.866507
+      p10: 272.948082
+      median: 278.501596
+      p90: 288.575732
+      max: 288.748211
+    Green_apple:
+      samples: 109
+      min: 94.151075
+      p10: 98.237971
+      median: 146.616186
+      p90: 235.338746
+      max: 239.663267
+    Green_box:
+      samples: 109
+      min: 94.151075
+      p10: 98.237971
+      median: 146.616186
+      p90: 235.338746
+      max: 239.663267
+    Pink_box:
+      samples: 104
+      min: 94.151075
+      p10: 98.2074
+      median: 145.260285
+      p90: 234.604659
+      max: 239.663267
+    Purple_box:
+      samples: 109
+      min: 94.151075
+      p10: 98.237971
+      median: 146.616186
+      p90: 235.338746
+      max: 239.663267
+    Red_apple:
+      samples: 104
+      min: 94.151075
+      p10: 98.2074
+      median: 145.260285
+      p90: 234.604659
+      max: 239.663267
+    Yellow_apple:
+      samples: 109
+      min: 94.151075
+      p10: 98.237971
+      median: 146.616186
+      p90: 235.338746
+      max: 239.663267

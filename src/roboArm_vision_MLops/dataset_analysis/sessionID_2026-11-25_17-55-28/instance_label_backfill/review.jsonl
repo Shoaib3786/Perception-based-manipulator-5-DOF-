@@ -1,0 +1,4 @@
+{"image": "sessionID_2026-11-25_17-55-28_camera1_000001.jpg", "missing_classes": [], "unassigned_foreground_pixels": 389, "foreground_pixels": 20195, "known_instance_count_disagreement": false}
+{"image": "sessionID_2026-11-25_17-55-28_camera2_000001.jpg", "missing_classes": [], "unassigned_foreground_pixels": 448, "foreground_pixels": 17572, "known_instance_count_disagreement": false}
+{"image": "sessionID_2026-11-25_17-55-28_camera3_000001.jpg", "missing_classes": [], "unassigned_foreground_pixels": 571, "foreground_pixels": 46272, "known_instance_count_disagreement": false}
+{"image": "sessionID_2026-11-25_17-55-28_camera4_000001.jpg", "missing_classes": [], "unassigned_foreground_pixels": 563, "foreground_pixels": 56422, "known_instance_count_disagreement": false}

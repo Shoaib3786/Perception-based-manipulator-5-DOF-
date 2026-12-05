@@ -1,0 +1,383 @@
+{
+  "session": "sessionID_2026-11-27_16-08-08",
+  "counts": {
+    "images": 67,
+    "masks": 67,
+    "manifest_rows": 67
+  },
+  "class_names": {
+    "0": "Background_images",
+    "1": "Pink_box",
+    "2": "Yellow_apple",
+    "3": "Red_apple",
+    "4": "Green_box",
+    "5": "Purple_box",
+    "6": "Green_apple"
+  },
+  "classwise_images": {
+    "1": 43,
+    "2": 47,
+    "3": 43,
+    "4": 47,
+    "5": 47,
+    "6": 47,
+    "0": 20
+  },
+  "classwise_consistent_masks": {
+    "1": 43,
+    "2": 47,
+    "3": 43,
+    "4": 47,
+    "5": 47,
+    "6": 47,
+    "0": 20
+  },
+  "image_resolution": {
+    "1080\u00d71080": 67
+  },
+  "image_aspect_ratio": {
+    "1:1": 67
+  },
+  "blur_laplacian_variance": {
+    "min": 106.0315,
+    "p10": 110.8514,
+    "median": 234.1933,
+    "max": 288.7482
+  },
+  "near_duplicate_geometry": "preserve_aspect_ratio",
+  "near_duplicate_comparable_pairs": 67,
+  "near_duplicate_match_types": {
+    "near": 43
+  },
+  "thresholds": {
+    "blur": {
+      "long_edge": 512,
+      "laplacian_variance_below": 35
+    },
+    "near_duplicates": {
+      "window": 12,
+      "thumbnail_long_edge": 320,
+      "max_rgb_mae": 3.0,
+      "max_foreground_rgb_mae": 8.0,
+      "min_mask_iou": 0.9
+    }
+  },
+  "flag_counts": {
+    "nearduplicates_data": 43,
+    "blur_data": 0,
+    "wrong_annotation": 0,
+    "resolution_error_annotation": 0,
+    "aspect_ratio_error_annotation": 0,
+    "pairing_errors": 0
+  },
+  "flags": {
+    "nearduplicates_data": {
+      "sessionID_2026-11-27_16-08-08_camera1_000003": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera1_000001",
+        "match": "near",
+        "rgb_mae": 0.05754557291666667,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera1_000024": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera1_000021",
+        "match": "near",
+        "rgb_mae": 0.16371419270833334,
+        "foreground_rgb_mae": 0.013762537905295079,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera1_000032": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera1_000031",
+        "match": "near",
+        "rgb_mae": 0.00020833333333333335,
+        "foreground_rgb_mae": 0.0031323414252153485,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera2_000024": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera2_000021",
+        "match": "near",
+        "rgb_mae": 0.124443359375,
+        "foreground_rgb_mae": 0.002981029810298103,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera2_000029": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera2_000026",
+        "match": "near",
+        "rgb_mae": 0.00015299479166666668,
+        "foreground_rgb_mae": 0.010434782608695653,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera2_000035": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera2_000031",
+        "match": "near",
+        "rgb_mae": 0.32359375,
+        "foreground_rgb_mae": 1.1672185430463575,
+        "mask_iou": 0.9942052980132451
+      },
+      "sessionID_2026-11-27_16-08-08_camera3_000003": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera3_000001",
+        "match": "near",
+        "rgb_mae": 0.036572265625,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera3_000004": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera3_000003",
+        "match": "near",
+        "rgb_mae": 0.03790690104166667,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera3_000005": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera3_000004",
+        "match": "near",
+        "rgb_mae": 0.033291015625,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera3_000006": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera3_000005",
+        "match": "near",
+        "rgb_mae": 0.046708984375,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera3_000008": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera3_000006",
+        "match": "near",
+        "rgb_mae": 0.014524739583333333,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera3_000009": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera3_000008",
+        "match": "near",
+        "rgb_mae": 0.028268229166666665,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera3_000010": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera3_000009",
+        "match": "near",
+        "rgb_mae": 0.15390625,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera4_000003": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera4_000001",
+        "match": "near",
+        "rgb_mae": 0.07861328125,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera4_000004": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera4_000003",
+        "match": "near",
+        "rgb_mae": 0.08658528645833333,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera4_000005": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera4_000004",
+        "match": "near",
+        "rgb_mae": 0.07276692708333334,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera4_000006": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera4_000005",
+        "match": "near",
+        "rgb_mae": 0.10303385416666666,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera4_000008": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera4_000006",
+        "match": "near",
+        "rgb_mae": 0.032565104166666664,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera4_000009": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera4_000008",
+        "match": "near",
+        "rgb_mae": 0.062418619791666664,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera4_000010": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera4_000009",
+        "match": "near",
+        "rgb_mae": 0.34577799479166665,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000002": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000001",
+        "match": "near",
+        "rgb_mae": 0.49025390625,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000003": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000001",
+        "match": "near",
+        "rgb_mae": 0.488203125,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000004": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000003",
+        "match": "near",
+        "rgb_mae": 0.49080078125,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000005": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000001",
+        "match": "near",
+        "rgb_mae": 0.489892578125,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000006": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000001",
+        "match": "near",
+        "rgb_mae": 0.841982421875,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000007": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000006",
+        "match": "near",
+        "rgb_mae": 0.489462890625,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000008": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000007",
+        "match": "near",
+        "rgb_mae": 0.488603515625,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000009": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000006",
+        "match": "near",
+        "rgb_mae": 0.488408203125,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000010": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000009",
+        "match": "near",
+        "rgb_mae": 0.488916015625,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000011": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000006",
+        "match": "near",
+        "rgb_mae": 1.206533203125,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000012": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000011",
+        "match": "near",
+        "rgb_mae": 0.489638671875,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000013": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000012",
+        "match": "near",
+        "rgb_mae": 0.488671875,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000014": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000011",
+        "match": "near",
+        "rgb_mae": 0.487919921875,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000015": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000013",
+        "match": "near",
+        "rgb_mae": 0.488203125,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000017": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000016",
+        "match": "near",
+        "rgb_mae": 0.48578125,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000018": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000017",
+        "match": "near",
+        "rgb_mae": 0.48358072916666667,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000019": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000016",
+        "match": "near",
+        "rgb_mae": 0.481943359375,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000020": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000018",
+        "match": "near",
+        "rgb_mae": 0.48483723958333336,
+        "foreground_rgb_mae": 0.0,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000028": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000026",
+        "match": "near",
+        "rgb_mae": 0.45839518229166665,
+        "foreground_rgb_mae": 0.3898305084745763,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000030": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000028",
+        "match": "near",
+        "rgb_mae": 0.4580305989583333,
+        "foreground_rgb_mae": 0.38129582882558,
+        "mask_iou": 1.0
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000032": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000031",
+        "match": "near",
+        "rgb_mae": 0.463369140625,
+        "foreground_rgb_mae": 0.38772753128555176,
+        "mask_iou": 0.9998933447098977
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000034": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000031",
+        "match": "near",
+        "rgb_mae": 0.466142578125,
+        "foreground_rgb_mae": 0.39035228040240305,
+        "mask_iou": 0.9998933560840354
+      },
+      "sessionID_2026-11-27_16-08-08_camera_000035": {
+        "reference": "sessionID_2026-11-27_16-08-08_camera_000032",
+        "match": "near",
+        "rgb_mae": 0.4639127604166667,
+        "foreground_rgb_mae": 0.3758222222222222,
+        "mask_iou": 1.0
+      }
+    },
+    "blur_data": {},
+    "wrong_annotation": {},
+    "resolution_error_annotation": {},
+    "aspect_ratio_error_annotation": {},
+    "pairing_errors": {}
+  }
+}

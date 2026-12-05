@@ -1,0 +1,502 @@
+{
+  "session": "sessionID_2026-11-27_16-08-08",
+  "combined_index": "/home/shoaib-ubuntu/ros2_projects/roboArm_rosws/src/roboArm_vision_MLops/dataset/sessionID_2026-11-27_16-08-08/nearduplicates_data/after_nearduplicatesProcess_combined_dataset.jsonl",
+  "raw_pairs": 129,
+  "exact_duplicates_excluded": 0,
+  "exact_duplicate_references": {},
+  "near_duplicate_candidates": 105,
+  "clusters": [
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera1_000001",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera1_000001"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera1_000003",
+        "sessionID_2026-11-27_16-08-08_camera1_000004",
+        "sessionID_2026-11-27_16-08-08_camera1_000005",
+        "sessionID_2026-11-27_16-08-08_camera1_000006",
+        "sessionID_2026-11-27_16-08-08_camera1_000009",
+        "sessionID_2026-11-27_16-08-08_camera1_000010",
+        "sessionID_2026-11-27_16-08-08_camera1_000011",
+        "sessionID_2026-11-27_16-08-08_camera1_000013",
+        "sessionID_2026-11-27_16-08-08_camera1_000014",
+        "sessionID_2026-11-27_16-08-08_camera1_000015",
+        "sessionID_2026-11-27_16-08-08_camera1_000016",
+        "sessionID_2026-11-27_16-08-08_camera1_000020"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera1_000003",
+          "distance": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera1_000021",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera1_000021"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera1_000024"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera1_000024",
+          "distance": 0.013762537905295079
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera1_000026",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera1_000026"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera1_000028"
+      ],
+      "retained": []
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera1_000031",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera1_000031"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera1_000032"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera1_000032",
+          "distance": 0.0031323414252153485
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera2_000001",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera2_000001"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera2_000004",
+        "sessionID_2026-11-27_16-08-08_camera2_000005",
+        "sessionID_2026-11-27_16-08-08_camera2_000006",
+        "sessionID_2026-11-27_16-08-08_camera2_000009",
+        "sessionID_2026-11-27_16-08-08_camera2_000010",
+        "sessionID_2026-11-27_16-08-08_camera2_000011",
+        "sessionID_2026-11-27_16-08-08_camera2_000013",
+        "sessionID_2026-11-27_16-08-08_camera2_000014",
+        "sessionID_2026-11-27_16-08-08_camera2_000015"
+      ],
+      "retained": []
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera2_000016",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera2_000016"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera2_000020"
+      ],
+      "retained": []
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera2_000021",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera2_000021"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera2_000024"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera2_000024",
+          "distance": 0.002981029810298103
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera2_000026",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera2_000026"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera2_000028",
+        "sessionID_2026-11-27_16-08-08_camera2_000029"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera2_000029",
+          "distance": 0.010434782608695653
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera2_000031",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera2_000031"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera2_000032",
+        "sessionID_2026-11-27_16-08-08_camera2_000035"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera2_000035",
+          "distance": 2.644867549668874
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera3_000001",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera3_000001"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera3_000003",
+        "sessionID_2026-11-27_16-08-08_camera3_000004",
+        "sessionID_2026-11-27_16-08-08_camera3_000005",
+        "sessionID_2026-11-27_16-08-08_camera3_000006",
+        "sessionID_2026-11-27_16-08-08_camera3_000008",
+        "sessionID_2026-11-27_16-08-08_camera3_000009",
+        "sessionID_2026-11-27_16-08-08_camera3_000010",
+        "sessionID_2026-11-27_16-08-08_camera3_000011",
+        "sessionID_2026-11-27_16-08-08_camera3_000012",
+        "sessionID_2026-11-27_16-08-08_camera3_000013",
+        "sessionID_2026-11-27_16-08-08_camera3_000014",
+        "sessionID_2026-11-27_16-08-08_camera3_000015",
+        "sessionID_2026-11-27_16-08-08_camera3_000016",
+        "sessionID_2026-11-27_16-08-08_camera3_000019"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera3_000003",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera3_000004",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera3_000005",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera3_000006",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera3_000008",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera3_000009",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera3_000010",
+          "distance": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera3_000021",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera3_000021"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera3_000024",
+        "sessionID_2026-11-27_16-08-08_camera3_000025",
+        "sessionID_2026-11-27_16-08-08_camera3_000026",
+        "sessionID_2026-11-27_16-08-08_camera3_000027",
+        "sessionID_2026-11-27_16-08-08_camera3_000028",
+        "sessionID_2026-11-27_16-08-08_camera3_000030",
+        "sessionID_2026-11-27_16-08-08_camera3_000031",
+        "sessionID_2026-11-27_16-08-08_camera3_000032",
+        "sessionID_2026-11-27_16-08-08_camera3_000035"
+      ],
+      "retained": []
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera4_000001",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera4_000001"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera4_000003",
+        "sessionID_2026-11-27_16-08-08_camera4_000004",
+        "sessionID_2026-11-27_16-08-08_camera4_000005",
+        "sessionID_2026-11-27_16-08-08_camera4_000006",
+        "sessionID_2026-11-27_16-08-08_camera4_000008",
+        "sessionID_2026-11-27_16-08-08_camera4_000009",
+        "sessionID_2026-11-27_16-08-08_camera4_000010",
+        "sessionID_2026-11-27_16-08-08_camera4_000011",
+        "sessionID_2026-11-27_16-08-08_camera4_000013",
+        "sessionID_2026-11-27_16-08-08_camera4_000014",
+        "sessionID_2026-11-27_16-08-08_camera4_000015",
+        "sessionID_2026-11-27_16-08-08_camera4_000016",
+        "sessionID_2026-11-27_16-08-08_camera4_000020"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera4_000003",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera4_000004",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera4_000005",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera4_000006",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera4_000008",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera4_000009",
+          "distance": 0.0
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera4_000010",
+          "distance": 0.0
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera4_000021",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera4_000021"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera4_000024",
+        "sessionID_2026-11-27_16-08-08_camera4_000025",
+        "sessionID_2026-11-27_16-08-08_camera4_000026",
+        "sessionID_2026-11-27_16-08-08_camera4_000027",
+        "sessionID_2026-11-27_16-08-08_camera4_000028",
+        "sessionID_2026-11-27_16-08-08_camera4_000030",
+        "sessionID_2026-11-27_16-08-08_camera4_000031",
+        "sessionID_2026-11-27_16-08-08_camera4_000032",
+        "sessionID_2026-11-27_16-08-08_camera4_000035"
+      ],
+      "retained": []
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera_000001",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera_000001"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera_000002",
+        "sessionID_2026-11-27_16-08-08_camera_000003",
+        "sessionID_2026-11-27_16-08-08_camera_000004",
+        "sessionID_2026-11-27_16-08-08_camera_000005",
+        "sessionID_2026-11-27_16-08-08_camera_000006",
+        "sessionID_2026-11-27_16-08-08_camera_000007",
+        "sessionID_2026-11-27_16-08-08_camera_000008",
+        "sessionID_2026-11-27_16-08-08_camera_000009",
+        "sessionID_2026-11-27_16-08-08_camera_000010",
+        "sessionID_2026-11-27_16-08-08_camera_000011",
+        "sessionID_2026-11-27_16-08-08_camera_000012",
+        "sessionID_2026-11-27_16-08-08_camera_000013",
+        "sessionID_2026-11-27_16-08-08_camera_000014",
+        "sessionID_2026-11-27_16-08-08_camera_000015"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000002",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000003",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000004",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000005",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000006",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000007",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000008",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000009",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000010",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000011",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000012",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000013",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000014",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000015",
+          "distance": null
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera_000016",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera_000016"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera_000017",
+        "sessionID_2026-11-27_16-08-08_camera_000018",
+        "sessionID_2026-11-27_16-08-08_camera_000019",
+        "sessionID_2026-11-27_16-08-08_camera_000020"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000017",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000018",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000019",
+          "distance": null
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000020",
+          "distance": null
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera_000021",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera_000021"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera_000022",
+        "sessionID_2026-11-27_16-08-08_camera_000023",
+        "sessionID_2026-11-27_16-08-08_camera_000024",
+        "sessionID_2026-11-27_16-08-08_camera_000025"
+      ],
+      "retained": []
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera_000026",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera_000026"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera_000027",
+        "sessionID_2026-11-27_16-08-08_camera_000028",
+        "sessionID_2026-11-27_16-08-08_camera_000029",
+        "sessionID_2026-11-27_16-08-08_camera_000030"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000028",
+          "distance": 0.3898305084745763
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000030",
+          "distance": 0.3915134030532516
+        }
+      ]
+    },
+    {
+      "reference": "sessionID_2026-11-27_16-08-08_camera_000031",
+      "unflagged_references": [
+        "sessionID_2026-11-27_16-08-08_camera_000031"
+      ],
+      "candidates": [
+        "sessionID_2026-11-27_16-08-08_camera_000032",
+        "sessionID_2026-11-27_16-08-08_camera_000033",
+        "sessionID_2026-11-27_16-08-08_camera_000034",
+        "sessionID_2026-11-27_16-08-08_camera_000035"
+      ],
+      "retained": [
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000032",
+          "distance": 0.414924630261661
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000034",
+          "distance": 0.4175464789733746
+        },
+        {
+          "stem": "sessionID_2026-11-27_16-08-08_camera_000035",
+          "distance": 0.4211817406143345
+        }
+      ]
+    }
+  ],
+  "foreground_retention_by_camera": {
+    "camera1": {
+      "rate": 0.15,
+      "foreground_candidates": 15,
+      "foreground_retained": 3
+    },
+    "camera2": {
+      "rate": 0.15,
+      "foreground_candidates": 15,
+      "foreground_retained": 3
+    },
+    "camera3": {
+      "rate": 0.3,
+      "foreground_candidates": 23,
+      "foreground_retained": 7
+    },
+    "camera4": {
+      "rate": 0.3,
+      "foreground_candidates": 22,
+      "foreground_retained": 7
+    },
+    "camera5": {
+      "rate": 0.4,
+      "foreground_candidates": 12,
+      "foreground_retained": 5
+    }
+  },
+  "background_near_duplicates_retained": 18,
+  "near_duplicate_candidates_retained": 43,
+  "near_duplicate_candidates_excluded": 62,
+  "unflagged_retained": 24,
+  "processed_pairs": 67,
+  "class_distribution": {
+    "0": 20,
+    "1": 43,
+    "2": 47,
+    "3": 43,
+    "4": 47,
+    "5": 47,
+    "6": 47
+  }
+}
