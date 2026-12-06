@@ -31,21 +31,30 @@ The HSV implementation remains available as a working baseline for comparison wi
 RGB-D camera → HSV segmentation → Depth fusion → Object point cloud → TF2 → MoveIt 2 → Arm and gripper
 ```
 
-***Setup Commands***
-1. Clone project: 
+### **Setup Commands**
+
+1. Clone project & Install Necessary Packages: 
 ```bash
+git clone https://github.com/Shoaib3786/Perception-based-manipulator-5-DOF-.git roboArm_rosws
+cd roboArm_rosws
+source /opt/ros/jazzy/setup.bash
+sudo apt update
+sudo apt install python3-colcon-common-extensions python3-rosdep \
+  ros-jazzy-ros-gz ros-jazzy-gz-ros2-control ros-jazzy-moveit
+rosdep update
+rosdep install --from-paths src --ignore-src --rosdistro jazzy -r -y
 ```
 2. ROS2 build:
 ```bash
+colcon build --symlink-install
 ```
 3. Setup Terminal:
 ```bash
+source install/setup.bash
 ```
-4. Start RVIZ:
+4. Start Rviz2 and Gazebo:
 ```bash
-```
-5. Start Gazebo:
-```bash
+ros2 launch roboarm_urdf_description gazebo.launch.py image_width:=640 image_height:=480
 ```
 
 [Run the existing HSV-based simulation](docs/SETUP_AND_USAGE.md) · [ROS topics and interfaces](docs/ROS_INTERFACES.md)
