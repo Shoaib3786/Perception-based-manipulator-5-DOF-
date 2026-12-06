@@ -1,46 +1,10 @@
-# Setup and usage
+# Start Robot into Motion
 
 [Back to project overview](../README.md)
 
-## Build and run
+## Start Simulation:
 
-### 1. Prepare the workspace
-
-These commands assume ROS 2 Jazzy is already installed on Ubuntu 24.04 and `rosdep` is initialised. Use a ROS-compatible system Python environment; an unrelated virtual environment may hide ROS packages.
-
-For a **new checkout**:
-
-```bash
-mkdir -p ~/ros2_projects
-cd ~/ros2_projects
-git clone https://github.com/Shoaib3786/Perception-based-manipulator-5-DOF-.git roboArm_rosws
-cd roboArm_rosws
-source /opt/ros/jazzy/setup.bash
-
-sudo apt update
-sudo apt install python3-colcon-common-extensions python3-rosdep \
-  ros-jazzy-ros-gz ros-jazzy-gz-ros2-control ros-jazzy-moveit
-rosdep update
-rosdep install --from-paths src --ignore-src --rosdistro jazzy -r -y
-colcon build --symlink-install
-source install/setup.bash
-```
-
-If this workspace already exists, use it instead of cloning over it. Review and commit local changes before updating from GitHub. The build requires the Python `setup.py` and `setup.cfg` files included in this revision.
-
-**In every new terminal**, run:
-
-```bash
-cd ~/ros2_projects/roboArm_rosws
-source /opt/ros/jazzy/setup.bash
-source install/setup.bash
-```
-or
-```bash
-source scripts/setup-venv.bash
-```
-
-### 2. Terminal 1 — simulation and controllers
+### 1. Terminal 1 — simulation and controllers
 custom image size argument provided so that different kind of detection model who ask different input image size could be integrated with the captured images easily. In this it uses  camera5(Claw link mounted camera) only.
 ```bash
 ros2 launch roboarm_urdf_description gazebo.launch.py image_width:=640 image_height:=480
@@ -56,6 +20,9 @@ ros2 launch roboarm_urdf_description gazebo.launch.py \
 ```
 
 Use only one of these simulation commands at a time.
+
+
+## Segmentation and Point Clouds:
 
 ### 3. Terminal 2 — 2D segmentation
 
@@ -73,6 +40,9 @@ ros2 run perception_roboarm depth_node --ros-args -p use_sim_time:=true
 
 The node waits for calibration and exactly matching depth/segmentation timestamps. It publishes `/perception/red/points`, `/perception/pink/points` and `/perception/green/points`, including empty clouds when a colour disappears.
 
+
+
+## MoveIt2 Motion:
 
 ### 5. Terminal 4 — Grasping and Reaching to Target location combined (motion_pick.launch.py)
 ```bash
@@ -120,7 +90,8 @@ Keep the nodes running until the action result arrives. Closing its terminal is 
 - The carried object is represented by an approximate sphere. Its actual attachment, contact, and slipping are to be worked upon.
 - The gripper’s closing motion has no force/contact feedback yet.
 
-### Optional tools
+
+## Optional tools:
 
 **1. Inspect only the robot model** in a separate session, with Gazebo stopped:
 
