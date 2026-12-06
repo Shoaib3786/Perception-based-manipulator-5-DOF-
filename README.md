@@ -66,11 +66,11 @@ I wanted to move beyond fixed HSV thresholds towards a perception model that lea
 flowchart TD
     A["Gazebo: 4 fixed cameras + wrist RGB-D camera"] --> B["Data Collection RGB images and segmentation masks"]
     B --> C["Raw dataset analysis"]
-    C --> D["Data ingestion and preprocessing"]
+    C --> D["Data ingestion and processing"]
     D --> E["Model architecture and input resolution selection"]
     E --> F["YOLO26n-seg training"]
     F --> G["Model evaluation"]
-    G --> H["Next: ROS 2 integration and 3D grasp evaluation"]
+    G --> H["Next: ROS 2 model integration and 3D grasp evaluation"]
 ```
 
 | Stage | Work carried out |
