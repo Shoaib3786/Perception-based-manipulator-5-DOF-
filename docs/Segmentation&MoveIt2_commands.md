@@ -43,6 +43,7 @@ The node waits for calibration and exactly matching depth/segmentation timestamp
 
 
 ## MoveIt2 Motion:
+study MoveIt2 implementation in details: [Motion package details](src/roboarm_motion/README.md)
 
 ### 5. Terminal 4 — Grasping and Reaching to Target location combined (motion_pick.launch.py)
 ```bash
