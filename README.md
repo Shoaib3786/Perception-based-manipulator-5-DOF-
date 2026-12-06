@@ -1,23 +1,25 @@
 # Perception-based 5-DOF Manipulator
 
-I am developing a custom robotic arm in Gazebo to learn how visual perception, 3D object localization and motion planning can be combined for pick-and-place operations. I first implemented a classical computer vision pipeline using HSV segmentation and have since moved towards CNN-based instance segmentation with YOLO26n-seg.
+I am developed a custom robotic arm from scratch in Gazebo to learn how visual perception, 3D object localization and motion planning can be combined for pick-and-place operations. I then implemented a simple segmentation using HSV tracker that segments object based on its color and have since moved towards building MLOps style CNN-based instance segmentation with YOLO26n-seg.
 
 **ROS 2 Jazzy · Gazebo Harmonic · MoveIt 2 · Python · OpenCV · NumPy · Ultralytics**
 
 https://github.com/user-attachments/assets/59f17d8a-ea37-4d1c-9f52-54c49e8454e4
 
-## Phase 1 — Robot development and classical computer vision
+## Phase 1 — Robot development and Perception Implementation using Simple segmentation technique called HSV color tracker
 
 - Designed a 5-DOF manipulator with four revolute joints, one prismatic joint and a separately controlled gripper.
 - Implemented HSV-based colour segmentation, synchronized RGB-D processing and 3D point cloud generation using camera intrinsics.
 - Transformed object positions into the robot base frame using TF2 and connected perception to MoveIt 2 for approach planning and service-triggered grasp-and-lift motion.
 
-The HSV implementation remains available as a working baseline for comparison with the learned perception pipeline.
+The HSV implementation remains available as a working baseline for comparison with the learned perception pipeline later.
 
 ```text
-RGB-D camera → HSV segmentation → Depth fusion → Object point cloud
-             → TF2 → MoveIt 2 → Arm and gripper
+RGB-D camera → HSV segmentation → Depth fusion → Object point cloud → TF2 → MoveIt 2 → Arm and gripper
 ```
+
+***Important Commands***
+
 
 [Run the existing HSV-based simulation](docs/SETUP_AND_USAGE.md) · [ROS topics and interfaces](docs/ROS_INTERFACES.md)
 
