@@ -9,6 +9,8 @@ import cv2
 import numpy as np
 import yaml
 
+from instance_png import ENCODING, PALETTE, colorize
+
 DIRECTORY = Path(__file__).resolve().parent
 CONFIG = DIRECTORY / "collection.yaml"
 BACKGROUND = 0
@@ -62,7 +64,7 @@ def pair_stem(identifier, sensor, index):
 
 
 def decode_panoptic(labels, config):
-    """Return a binary PNG mask array and native class and instance statistics."""
+    """Return native class and instance statistics from Gazebo RGB8 pixels."""
     # Gazebo RGB8 label maps store the class ID in the third byte.
     class_plane = labels[:, :, 2]
     histogram = np.bincount(class_plane.ravel(), minlength=256)
@@ -71,7 +73,6 @@ def decode_panoptic(labels, config):
     if unknown:
         raise ValueError(f"Unknown Gazebo class labels: {sorted(unknown)}")
     foreground = class_plane != BACKGROUND
-    mask = foreground.astype(np.uint8) * 255
     class_pixels = {int(label): int(histogram[label]) for label in sorted(present_labels - {BACKGROUND})}
     pixels = labels[foreground].astype(np.uint32)
     packed = (pixels[:, 2] << 16) | (pixels[:, 1] << 8) | pixels[:, 0]
@@ -80,7 +81,7 @@ def decode_panoptic(labels, config):
         {"class_id": int(value) >> 16, "instance_id": int(value) & 65535, "pixels": int(count)}
         for value, count in zip(instances, counts)
     ]
-    return mask, class_pixels, instance_pixels
+    return class_pixels, instance_pixels
 
 
 def encode(extension, pixels, options):
@@ -100,35 +101,29 @@ class Session:
         self.config = config
         self.directory.mkdir(parents=True)
         (self.raw / "images").mkdir(parents=True)
-        self.masks = self.raw / "annotation_masks"
+        self.masks = self.raw / "instance_labels"
         self.masks.mkdir()
-        self.labels = self.raw / "instance_labels"
-        self.labels.mkdir()
-        self.previews = self.raw / "label_previews"
-        self.preview_colors = config.get("preview_colors_bgr") or None
-        if self.preview_colors:
-            self.previews.mkdir()
-            self.preview_colors = np.array([self.preview_colors[i] for i in range(7)], dtype=np.uint8)
+        self.preview_colors = PALETTE.copy()
+        for class_id, color in (config.get("preview_colors_bgr") or {}).items():
+            self.preview_colors[class_id] = color
         self.manifest = (self.raw / "manifest.jsonl").open("x", encoding="utf-8")
 
-    def save_pair(self, camera, index, jpeg, mask, labels_rgb, *, stamp, class_pixels, instances, change_id):
+    def save_pair(self, camera, index, jpeg, labels_rgb, *, stamp, change_id):
         sensor = self.config["cameras"][camera]["sensor"]
         stem = pair_stem(self.id, sensor, index)
         image = self.raw / "images" / f"{stem}.jpg"
         mask_path = self.masks / f"{stem}.png"
-        if (labels_rgb.dtype != np.uint8 or labels_rgb.shape != (*mask.shape, 3)
-                or not np.array_equal(labels_rgb[:, :, 2] != BACKGROUND, mask == 255)):
-            raise ValueError(f"Instance map and binary mask disagree for {stem}")
-        label_path = self.labels / f"{stem}.png"
+        if labels_rgb.dtype != np.uint8 or labels_rgb.ndim != 3 or labels_rgb.shape[2] != 3:
+            raise ValueError(f"Expected an RGB8 instance map for {stem}")
+        class_pixels, instances = decode_panoptic(labels_rgb, self.config)
         # OpenCV writes BGR arrays. Convert so the PNG stores the native RGB label bytes.
-        label_bytes = encode(".png", cv2.cvtColor(labels_rgb, cv2.COLOR_RGB2BGR),
+        label_bytes = encode(".png", colorize(labels_rgb[:, :, ::-1], self.preview_colors),
                              [cv2.IMWRITE_PNG_COMPRESSION, 3])
-        mask_bytes = encode(".png", mask, [cv2.IMWRITE_PNG_COMPRESSION, 1])
         row = {
             "camera_id": camera, "sensor_name": sensor, "image_counter": index,
             "image": image.name, "mask": mask_path.name, "change_id": change_id,
-            "instance_label_map": label_path.name, "instance_label_source": "gazebo_instance_segmentation",
-            "width": mask.shape[1], "height": mask.shape[0],
+            "instance_label_map": mask_path.name, "mask_encoding": ENCODING, "instance_label_source": "gazebo_instance_segmentation",
+            "width": labels_rgb.shape[1], "height": labels_rgb.shape[0],
             "class_ids": sorted(class_pixels) or [BACKGROUND], "class_pixels": class_pixels,
             "instances": instances, "stamp": {"sec": stamp[0], "nanosec": stamp[1]},
             "rgb_sha256": hashlib.sha256(jpeg).hexdigest(),
@@ -137,11 +132,7 @@ class Session:
         manifest_position = self.manifest.tell()
         written = []
         try:
-            files = [(image, jpeg), (mask_path, mask_bytes), (label_path, label_bytes)]
-            if self.preview_colors is not None:
-                preview = self.preview_colors[labels_rgb[:, :, 2]]
-                files.append((self.previews / label_path.name,
-                              encode(".png", preview, [cv2.IMWRITE_PNG_COMPRESSION, 3])))
+            files = [(image, jpeg), (mask_path, label_bytes)]
             for path, data in files:
                 with path.open("xb") as stream:
                     written.append(path)

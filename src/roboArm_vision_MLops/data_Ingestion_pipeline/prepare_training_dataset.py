@@ -1,4 +1,4 @@
-"""Export consistent RoboArm splits and binary-foreground segmentation targets."""
+"""Export leakage-aware six-class YOLO segmentation splits."""
 import argparse
 from collections import Counter, defaultdict
 import hashlib
@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
+from fcntl import flock, LOCK_EX
 
 import cv2
 import numpy as np
@@ -13,36 +14,40 @@ from scipy.optimize import Bounds, LinearConstraint, milp
 from scipy.sparse import lil_matrix
 import yaml
 
-from label_visualization import save_preview
-from raw_data_analysis import COMBINED_NEAR, CONFIG, NEAR_REVIEW, write_jsonl
+from raw_dataAnalysis import COMBINED_NEAR, CONFIG, NEAR_REVIEW, UNKNOWN, unpack
 
 SPLITS = ("train", "val", "test")
 TARGETS = (0.8, 0.1, 0.1)
-VERSION = "roboarm_foreground_v1"
 
 
-def load_frames(dataset, analysis):
+def load_frames(dataset, analysis, sessions=None):
     frames, groups = {}, {}
     for index in sorted(dataset.glob(f"sessionID_*/{NEAR_REVIEW}/{COMBINED_NEAR}")):
         session = index.parents[1]
+        if sessions is not None and session.name not in sessions:
+            continue
         resized = session / "resized_dataset/640"
-        image_dir, mask_dir = resized / "images", resized / "annotation_masks"
+        image_dir, label_dir = resized / "images", resized / "instance_labels"
+        historical_masks = resized / "annotation_masks"
         with index.open(encoding="utf-8") as stream:
             rows = [json.loads(line) for line in stream]
-        for field, folder in (("image", image_dir), ("mask", mask_dir)):
+        for field, folder in (("image", image_dir), ("mask", label_dir)):
             expected = {Path(row[field]).name for row in rows}
             if len(expected) != len(rows) or expected != {path.name for path in folder.iterdir()}:
                 raise ValueError(f"Index and resized inventory disagree: {folder}")
 
         for row in rows:
             image = image_dir / Path(row["image"]).name
-            mask = mask_dir / Path(row["mask"]).name
+            label_path = label_dir / Path(row["mask"]).name
             key = image.stem
-            if key in frames or key != mask.stem:
-                raise ValueError(f"Incorrect or duplicate pair: {image} / {mask}")
+            if key in frames or key != label_path.stem:
+                raise ValueError(f"Incorrect or duplicate pair: {image} / {label_path}")
             decoded = cv2.imread(str(image), cv2.IMREAD_COLOR)
-            binary = cv2.imread(str(mask), cv2.IMREAD_UNCHANGED)
-            if (decoded is None or binary is None or binary.dtype != np.uint8
+            labels = unpack(cv2.imread(str(label_path), cv2.IMREAD_UNCHANGED))
+            historical_mask = historical_masks / label_path.name
+            binary = (cv2.imread(str(historical_mask), cv2.IMREAD_UNCHANGED) if historical_mask.is_file()
+                      else cv2.compare(labels[:, :, 0], 0, cv2.CMP_NE) if labels is not None else None)
+            if (decoded is None or labels is None or binary is None or binary.dtype != np.uint8
                     or binary.shape != decoded.shape[:2] or max(binary.shape) != 640
                     or np.any((binary != 0) & (binary != 255))):
                 raise ValueError(f"Invalid resized binary pair: {image}")
@@ -50,7 +55,8 @@ def load_frames(dataset, analysis):
             if foreground != bool(set(row["class_ids"]) - {0}):
                 raise ValueError(f"Mask foreground and class metadata disagree: {image}")
             frames[key] = {
-                **row, "session": session.name, "resized_image": image, "resized_mask": mask,
+                **row, "session": session.name, "resized_image": image, "resized_mask": historical_mask if historical_mask.is_file() else None,
+                "resized_instance_map": label_path,
                 "resized_width": binary.shape[1], "resized_height": binary.shape[0],
                 "resized_rgb_pixels_sha256": hashlib.sha256(decoded).hexdigest(),
                 "foreground": foreground,
@@ -58,6 +64,8 @@ def load_frames(dataset, analysis):
 
         report = analysis / session.name / "processed_nearduplicates_analysis/duplicate_processing.json"
         groups[session.name] = json.loads(report.read_text())["clusters"]
+    if sessions is not None and set(sessions) - groups.keys():
+        raise ValueError("Missing retained index for one or more requested sessions")
     if not frames:
         raise ValueError(f"No resized datasets found in {dataset}")
     return frames, groups
@@ -109,6 +117,8 @@ def connected_groups(frames, clusters):
 def split_groups(frames, groups):
     """Balance intact groups against target counts and preserve positives in each split."""
     ids = list(groups)
+    if len(ids) < len(SPLITS):
+        raise ValueError("Three nonempty splits require at least three independent frame groups")
     sessions = sorted({row["session"] for row in frames.values()})
     classes = sorted({class_id for row in frames.values() for class_id in row["class_ids"]})
     counters = []
@@ -133,7 +143,11 @@ def split_groups(frames, groups):
     features += [(("camera", camera), 1) for camera in sorted({row["camera_id"] for row in frames.values()})]
     required = [("positive", session) for session in sessions
                 if sum(counts["positive", session] > 0 for counts in counters) >= 3]
-    required.append(("negative_global", None))
+    required.append(("total", None))
+    for role in ("positive_global", "negative_global"):
+        feature = (role, None)
+        if sum(counts[feature] > 0 for counts in counters) >= len(SPLITS):
+            required.append(feature)
     required += [("negative", session) for session in sessions
                  if sum(counts["negative", session] > 0 for counts in counters) >= 3]
 
@@ -183,21 +197,6 @@ def split_groups(frames, groups):
     return {key: SPLITS[int(split)] for key, split in zip(ids, assignment.argmax(axis=1))}
 
 
-def mask_rle(component, x, y, width, height):
-    """Encode a component as uncompressed, column-major COCO RLE."""
-    points = np.flatnonzero(component.T)
-    positions = (points // component.shape[0] + x) * height + points % component.shape[0] + y
-    breaks = np.flatnonzero(np.diff(positions) > 1)
-    starts = positions[np.r_[0, breaks + 1]]
-    stops = positions[np.r_[breaks, len(positions) - 1]] + 1
-    counts = np.empty(2 * len(starts) + 1, dtype=np.int64)
-    counts[0] = starts[0]
-    counts[1::2] = stops - starts
-    counts[2:-1:2] = starts[1:] - stops[:-1]
-    counts[-1] = width * height - stops[-1]
-    return {"size": [height, width], "counts": counts.tolist()}
-
-
 def polygon(component, x, y, width, height):
     contours, _ = cv2.findContours(component, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     contour = max(contours, key=cv2.contourArea).reshape(-1, 2)
@@ -214,7 +213,7 @@ def label_map_targets(labels):
     """Yield each native class/instance region, including disconnected visible pieces."""
     values = labels.astype(np.uint32)
     packed = (values[:, :, 0] << 16) | (values[:, :, 1] << 8) | values[:, :, 2]
-    packed[values[:, :, 0] == 0] = 0
+    packed[(values[:, :, 0] == 0) | (values[:, :, 0] == UNKNOWN)] = 0
     for code in np.unique(packed):
         if not code:
             continue
@@ -243,28 +242,22 @@ def instance_polygon(component, x, y, width, height):
     return (outline + [x, y]) / [width, height]
 
 
-def binary_targets(binary):
-    count, labels, boxes, _ = cv2.connectedComponentsWithStats(binary, connectivity=8)
-    for label in range(1, count):
-        x, y, w, h, area = map(int, boxes[label])
-        yield 1, label, x, y, w, h, area, (labels[y:y+h, x:x+w] == label).astype(np.uint8)
-
-
-def prepare_instance_inputs(frames, dataset, classes):
+def prepare_instance_inputs(frames, classes):
     excluded = []
     accepted = {}
     for stem, row in frames.items():
-        path = dataset / row["session"] / "resized_dataset/640/instance_labels" / (stem + ".png")
-        labels = cv2.imread(str(path), cv2.IMREAD_UNCHANGED) if path.is_file() else None
-        binary = cv2.imread(str(row["resized_mask"]), cv2.IMREAD_GRAYSCALE)
+        path = row["resized_instance_map"]
+        labels = unpack(cv2.imread(str(path), cv2.IMREAD_UNCHANGED))
+        binary = (cv2.imread(str(row["resized_mask"]), cv2.IMREAD_GRAYSCALE) if row["resized_mask"]
+                  else cv2.compare(labels[:, :, 0], 0, cv2.CMP_NE) if labels is not None else None)
         source = row.get("instance_label_source")
-        if (labels is None or labels.dtype != np.uint8 or labels.shape != (*binary.shape, 3)
+        if (labels is None or labels.dtype != np.uint8 or binary is None or labels.shape != (*binary.shape, 3)
                 or source not in ("gazebo_instance_segmentation", "hsv_estimated_instances")):
             raise ValueError(f"Missing or invalid resized label map or provenance: {path}")
-        target = labels[:, :, 0] != 0
+        target = (labels[:, :, 0] != 0) & (labels[:, :, 0] != UNKNOWN)
         if np.any(target & (binary == 0)):
             raise ValueError(f"Label map exceeds the binary foreground mask: {path}")
-        found = set(map(int, np.unique(labels[:, :, 0]))) - {0}
+        found = set(map(int, np.unique(labels[:, :, 0]))) - {0, UNKNOWN}
         expected = set(row["class_ids"]) - {0}
         if not found <= (classes.keys() & expected):
             raise ValueError(f"Unexpected label classes in {path}")
@@ -288,187 +281,125 @@ def prepare_instance_inputs(frames, dataset, classes):
     return accepted, excluded
 
 
-def coco_document(names):
-    return {"info": {"description": "RoboArm segmentation with per-image label provenance"},
-            "licenses": [], "images": [], "annotations": [],
-            "categories": [{"id": i + 1, "name": name} for i, name in names.items()]}
-
-
 def yolo_config(destination, sources, names):
     return {"path": str(destination), **sources, "names": names}
 
 
-def export_frames(staging, destination, frames, groups, group_splits, *, names=None):
-    instance = names is not None
-    names = names or {0: "foreground"}
+def export_frames(staging, destination, frames, groups, assignments, names):
     sessions = sorted({row["session"] for row in frames.values()})
-    data = {(session, split): coco_document(names) for session in sessions for split in SPLITS}
-    combined = {split: coco_document(names) for split in SPLITS}
-    index = []
     stats = defaultdict(Counter)
-    annotation_id = 0
-    split_for = {stem: (group, group_splits[group]) for group, members in groups.items() for stem in members}
-    folders = ["images", "annotation_masks", "labels"]
-    if instance:
-        folders.extend(("semantic_masks", "label_previews"))
+    split_for = {stem: (group, assignments[group]) for group, members in groups.items() for stem in members}
     for session in sessions:
         for split in SPLITS:
-            for folder in folders:
+            for folder in ("images", "labels"):
                 (staging / session / folder / split).mkdir(parents=True)
-        config = yolo_config(destination / session, {split: f"images/{split}" for split in SPLITS}, names)
-        (staging / session / "data.yaml").write_text(yaml.safe_dump(config, sort_keys=False))
 
-    for image_id, (stem, row) in enumerate(sorted(frames.items()), 1):
+    for stem, row in sorted(frames.items()):
         session = row["session"]
         group, split = split_for[stem]
-        output = staging / session
-        image, mask = row["resized_image"], row["resized_mask"]
+        image = row["resized_image"]
         width, height = row["resized_width"], row["resized_height"]
-        image_rel = Path("images") / split / image.name
-        mask_rel = Path("annotation_masks") / split / mask.name
-        shutil.copy2(image, output / image_rel)
-        shutil.copy2(mask, output / mask_rel)
-        binary = cv2.imread(str(mask), cv2.IMREAD_GRAYSCALE)
-        semantic_rel = None
-        source = row.get("instance_label_source", "binary_component_proxy")
-        if instance:
-            instance_rel = Path("instance_labels") / split / mask.name
-            (output / instance_rel).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(row["resized_instance_map"], output / instance_rel)
-            labels = cv2.imread(str(output / instance_rel), cv2.IMREAD_UNCHANGED)
-            targets = list(label_map_targets(labels))
-            semantic = labels[:, :, 0].copy()
-            semantic[(semantic == 0) & (binary != 0)] = 255
-            semantic_rel = Path("semantic_masks") / split / mask.name
-            save_preview(labels[:, :, 0], output / "label_previews" / split / mask.name, labels)
-            if not cv2.imwrite(str(output / semantic_rel), semantic):
-                raise OSError(f"Cannot save semantic labels: {output / semantic_rel}")
-        else:
-            targets = list(binary_targets(binary))
-        target = {"id": image_id, "file_name": image_rel.as_posix(), "width": width, "height": height,
-                  "annotation_source": source}
-        coco = data[session, split]
-        coco["images"].append(target)
-        combined[split]["images"].append({**target, "file_name": (Path(session) / image_rel).as_posix()})
+        image_rel = Path(session) / "images" / split / image.name
+        shutil.copy2(image, staging / image_rel)
+        labels = unpack(cv2.imread(str(row["resized_instance_map"]), cv2.IMREAD_UNCHANGED))
         yolo = []
-        rendered = np.zeros_like(binary)
-        for class_id, instance_id, x, y, w, h, area, component in targets:
-            outline = (instance_polygon if instance else polygon)(component, x, y, width, height)
+        rendered = np.zeros((height, width), dtype=np.uint8)
+        for class_id, _, x, y, _, _, _, component in label_map_targets(labels):
+            outline = instance_polygon(component, x, y, width, height)
             coordinates = [f"{value:.9f}" for value in outline.ravel()]
             yolo.append(f"{class_id - 1} " + " ".join(coordinates) + "\n")
             serialized = np.array(coordinates, dtype=np.float64).reshape(-1, 2)
             cv2.fillPoly(rendered, [(serialized * [width, height]).astype(np.int32)], 255)
-            annotation_id += 1
-            item = {"id": annotation_id, "image_id": image_id, "category_id": class_id,
-                    "bbox": [x, y, w, h], "area": area, "iscrowd": 0,
-                    "instance_id": instance_id, "annotation_source": source,
-                    "segmentation": mask_rle(component, x, y, width, height)}
-            coco["annotations"].append(item)
-            combined[split]["annotations"].append(item)
         if row["foreground"] != bool(yolo):
             raise ValueError(f"Object/frame mismatch while exporting YOLO labels: {image}")
         if yolo:
-            (output / "labels" / split / f"{stem}.txt").write_text("".join(yolo))
+            (staging / session / "labels" / split / f"{stem}.txt").write_text("".join(yolo))
+        source = row["instance_label_source"]
         counts = stats[session, split]
         counts["images"] += 1
         counts["foreground_images"] += row["foreground"]
-        counts["instances"] += len(targets)
+        counts["instances"] += len(yolo)
         counts[source] += 1
-        if instance:
-            binary = (labels[:, :, 0] != 0).astype(np.uint8) * 255
-        if targets:
+        if yolo:
+            binary = ((labels[:, :, 0] != 0) & (labels[:, :, 0] != UNKNOWN)).astype(np.uint8) * 255
             intersection = cv2.countNonZero(cv2.bitwise_and(binary, rendered))
             union = cv2.countNonZero(cv2.bitwise_or(binary, rendered))
-            counts["polygon_masks_below_0.95_iou"] += intersection / union < .95
-            counts["minimum_polygon_iou"] = min(counts.get("minimum_polygon_iou", 1), intersection / union)
+            iou = intersection / union
+            counts["polygon_masks_below_0.95_iou"] += iou < .95
+            counts["minimum_polygon_iou"] = min(counts.get("minimum_polygon_iou", 1), iou)
 
-        index.append({"session_id": session, "split": split, "group": group, "camera_id": row["camera_id"],
-                      "original_class_ids": row["class_ids"], "resized_rgb_pixels_sha256": row["resized_rgb_pixels_sha256"],
-                      "image": (Path(session) / image_rel).as_posix(), "mask": (Path(session) / mask_rel).as_posix(),
-                      "annotation_source": source})
-        if semantic_rel is not None:
-            index[-1]["semantic_mask"] = (Path(session) / semantic_rel).as_posix()
-            index[-1]["instance_label_map"] = str(row["resized_instance_map"])
-            index[-1]["exported_instance_label_map"] = (Path(session) / instance_rel).as_posix()
-
-    for (session, split), document in data.items():
-        folder = staging / session / "coco"
-        folder.mkdir(exist_ok=True)
-        (folder / f"instances_{split}.json").write_text(json.dumps(document, separators=(",", ":")))
-    folder = staging / "coco"
-    folder.mkdir()
-    for split, document in combined.items():
-        (folder / f"instances_{split}.json").write_text(json.dumps(document, separators=(",", ":")))
     sources = {split: [f"{session}/images/{split}" for session in sessions] for split in SPLITS}
     (staging / "data.yaml").write_text(yaml.safe_dump(yolo_config(destination, sources, names), sort_keys=False))
-    write_jsonl(staging / "split_manifest.jsonl", index)
-    summary = {session: {split: dict(stats[session, split]) for split in SPLITS} for session in sessions}
-    (staging / "split_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    return summary
+    return {session: {split: dict(stats[session, split]) for split in SPLITS} for session in sessions}
+
+
+def published_sessions(destination):
+    if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
+        raise ValueError(f"Invalid YOLO output directory: {destination}")
+    if not destination.exists():
+        return set()
+    sessions = set()
+    for entry in destination.iterdir():
+        if entry.name == "data.yaml" and entry.is_file() and not entry.is_symlink():
+            continue
+        if (entry.is_symlink() or not entry.is_dir() or not entry.name.startswith("sessionID_")
+                or {item.name for item in entry.iterdir()} != {"images", "labels"}
+                or any(item.is_symlink() or not item.is_dir() for item in entry.iterdir())):
+            raise ValueError(f"Unexpected entry in YOLO export: {entry}")
+        sessions.add(entry.name)
+    return sessions
+
+
+def export_dataset(dataset, analysis, config, destination, sessions=None):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with (destination.parent / f".{destination.name}.lock").open("a") as lock:
+        flock(lock, LOCK_EX)
+        existing = published_sessions(destination)
+        selected = set(sessions) | existing if sessions is not None else None
+        publish_dataset(dataset, analysis, config, destination, selected)
+
+
+def publish_dataset(dataset, analysis, config, destination, sessions):
+    frames, clusters = load_frames(dataset, analysis, sessions)
+    groups = connected_groups(frames, clusters)
+    frames, excluded = prepare_instance_inputs(frames, config["classes"])
+    groups = {key: [stem for stem in group if stem in frames] for key, group in groups.items()}
+    groups = {key: members for key, members in groups.items() if members}
+    assignments = split_groups(frames, groups)
+    ids = sorted(set(config["classes"]) - {0})
+    if ids != list(range(1, len(ids) + 1)):
+        raise ValueError("Foreground class IDs must be contiguous starting at one")
+    names = {key - 1: config["classes"][key]["name"] for key in ids}
+    with tempfile.TemporaryDirectory(prefix=".training-export-", dir=destination.parent) as work:
+        staging = Path(work) / destination.name
+        staging.mkdir()
+        summary = export_frames(staging, destination, frames, groups, assignments, names)
+        previous = Path(work) / "previous"
+        if destination.exists():
+            destination.rename(previous)
+        try:
+            staging.rename(destination)
+        except BaseException:
+            if previous.exists():
+                previous.rename(destination)
+            raise
+    print(f"{len(excluded)} resized pairs excluded for incomplete label maps", flush=True)
+    print(json.dumps(summary, indent=2))
+    print(f"YOLO dataset: {destination / 'data.yaml'}", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
-    parser.add_argument("--instance", action="store_true", help="Export six-class instance maps alongside the binary baseline")
+    parser.add_argument("--output", type=Path, help="Override the model_dataset output directory")
+    parser.add_argument("--session", action="append", help="Session directory name. Repeat to select more than one.")
     args = parser.parse_args()
     path = args.config.expanduser().resolve()
     config = yaml.safe_load(path.read_text())
-    dataset = (path.parent / Path(config.get("dataset_dir2") or config["dataset_dir"])).resolve()
+    dataset = (path.parent / Path(config.get("dataset_dir2") or config["dataset_dir"]).expanduser()).resolve()
     analysis = (path.parent / config["analysis_dir"]).resolve()
-    destination = dataset.parent / "model_Fit_dataset"
-    export_root = destination
-    baseline = export_root / "binary_foreground" / "split_manifest.jsonl"
-    if not baseline.is_file():
-        baseline = export_root / "split_manifest.jsonl"
-    destination = export_root / ("instance_segmentation" if args.instance else "binary_foreground")
-    if destination.exists() and any(destination.iterdir()):
-        raise FileExistsError(f"Existing files in {destination}; refusing to overwrite the training dataset")
     cv2.setNumThreads(1)
-    frames, clusters = load_frames(dataset, analysis)
-    groups = connected_groups(frames, clusters)
-    names = None
-    excluded = []
-    if args.instance:
-        if baseline.is_file():
-            with baseline.open(encoding="utf-8") as file:
-                previous = {Path(row["image"]).stem: row["split"] for row in map(json.loads, file)}
-        else:
-            previous = {}
-        if previous.keys() == frames.keys() and all(len({previous[key] for key in group}) == 1
-                                                    for group in groups.values()):
-            assignments = {group: previous[stems[0]] for group, stems in groups.items()}
-        else:
-            assignments = split_groups(frames, groups)
-        frames, excluded = prepare_instance_inputs(frames, dataset, config["classes"])
-        groups = {key: [stem for stem in group if stem in frames] for key, group in groups.items()}
-        groups = {key: group for key, group in groups.items() if group}
-        if {assignments[key] for key in groups} != set(SPLITS):
-            raise ValueError("Quality filtering left an empty training, validation or test split")
-        names = {key - 1: config["classes"][key]["name"] for key in sorted(config["classes"]) if key != 0}
-    else:
-        assignments = split_groups(frames, groups)
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".training-export-", dir=destination.parent) as work:
-        staging = Path(work) / destination.name
-        staging.mkdir()
-        summary = export_frames(staging, destination, frames, groups, assignments, names=names)
-        if args.instance:
-            write_jsonl(staging / "excluded_for_label_review.jsonl", excluded)
-            print(f"{len(excluded)} resized pairs excluded for incomplete label maps", flush=True)
-        (staging / ".training_export").write_text(VERSION + "\n")
-        backup = Path(work) / "previous"
-        if destination.exists():
-            destination.rename(backup)
-        try:
-            staging.rename(destination)
-        except BaseException:
-            if backup.exists():
-                backup.rename(destination)
-            raise
-    if args.instance:
-        shutil.copyfile(destination / "data.yaml", export_root / "data.yaml")
-    print(json.dumps(summary, indent=2))
+    export_dataset(dataset, analysis, config, (args.output or dataset.parent / "model_dataset").expanduser().absolute(), args.session)
 
 
 if __name__ == "__main__":

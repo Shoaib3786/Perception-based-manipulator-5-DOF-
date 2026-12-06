@@ -2,4 +2,5 @@
 .cache/
 __pycache__/
 dataset/
-model_Fit_dataset/
+model_dataset/
+.model_dataset.lock

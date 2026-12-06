@@ -21,7 +21,7 @@ from sensor_msgs.msg import Image, JointState
 
 from capture_changes import CaptureChanges
 
-from dataset_capture import CONFIG, Session, dataset_dir, decode_panoptic, encode, load_config
+from dataset_capture import CONFIG, Session, dataset_dir, encode, load_config
 
 
 class GazeboCollector(Node):
@@ -94,11 +94,9 @@ class GazeboCollector(Node):
         change_id = self.changes.observe_frame(camera, frame, labels, time.monotonic(), available)
         if change_id is None:
             return
-        mask, class_pixels, instances = decode_panoptic(labels, self.config)
         jpeg = encode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, self.config["jpeg_quality"]])
         index = self.counts[camera] + 1
-        self.session.save_pair(camera, index, jpeg, mask, labels, stamp=key,
-                               class_pixels=class_pixels, instances=instances, change_id=change_id)
+        self.session.save_pair(camera, index, jpeg, labels, stamp=key, change_id=change_id)
         self.counts[camera] = index
         if index == self.limits[camera]:
             self.get_logger().info(f"{camera} reached {index} pairs")
@@ -155,6 +153,7 @@ def main():
             if node is not None:
                 node.destroy_node()
             rclpy.try_shutdown()
+
 
 
 if __name__ == "__main__":

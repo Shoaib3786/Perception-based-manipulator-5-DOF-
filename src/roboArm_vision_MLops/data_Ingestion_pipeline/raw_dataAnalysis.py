@@ -12,6 +12,8 @@ from collections import Counter, defaultdict, deque
 import hashlib
 import json
 import math
+import tempfile
+import sys
 from pathlib import Path
 
 import cv2
@@ -21,10 +23,63 @@ import matplotlib.pyplot as plt
 import numpy as np
 import yaml
 
-from raw_data_analysis import FLAGGED_NEAR, NEAR_REVIEW, write_jsonl
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "data_collection_pipeline"))
+from instance_png import ENCODING, UNKNOWN, colorize, unpack
 
 
 CONFIG = Path(__file__).with_name("analysis_variable.yaml")
+NEAR_REVIEW = "nearduplicates_data"
+FLAGGED_NEAR = "flagged_nearduplicates_data.jsonl"
+COMBINED_NEAR = "after_nearduplicatesProcess_combined_dataset.jsonl"
+
+
+def write_jsonl(path, rows):
+    """Publish a complete index without exposing a partly written file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=".index-", delete=False) as stream:
+            temporary = Path(stream.name)
+            for row in rows:
+                stream.write(json.dumps(row) + "\n")
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+CATEGORIES = (
+    "nearduplicates_data",
+    "blur_data",
+    "wrong_annotation",
+    "resolution_error_annotation",
+    "aspect_ratio_error_annotation",
+    "pairing_errors",
+)
+
+def annotation_foreground(annotation, row=None):
+    """Derive a silhouette from a packed annotation or read a legacy binary mask."""
+    if annotation is None:
+        return None
+    if row and row.get("mask_encoding") in (ENCODING, "gazebo_rgb8_instance"):
+        packed = unpack(annotation)
+        return cv2.compare(packed[:, :, 0], 0, cv2.CMP_NE) if packed is not None else None
+    return annotation if annotation.ndim == 2 and annotation.dtype == np.uint8 else None
+
+
+def raw_annotation_path(raw, row):
+    folder = "instance_labels" if row.get("mask_encoding") == ENCODING else "annotation_masks"
+    return raw / folder / row["mask"]
+
+
+def instance_map_path(raw, row):
+    name = row.get("instance_label_map")
+    if not name:
+        return None
+    folder = "annotation_masks" if row.get("mask_encoding") == "gazebo_rgb8_instance" else "instance_labels"
+    return raw / folder / name
+
 
 def size(pixels):
     return None if pixels is None else (pixels.shape[1], pixels.shape[0])
@@ -139,12 +194,12 @@ class ImageCharacteristics_analysis:
         if first_mask != signature[1]:
             self.rgb_mask_conflicts.append({"image": str(self.raw / "images" / row["image"]),
                                             "reference": str(self.raw / "images" / first_row["image"]),
-                                            "mask": str(self.raw / "annotation_masks" / row["mask"])})
+                                            "mask": str(raw_annotation_path(self.raw, row))})
         reference = self.exact_reference.setdefault(signature, row)
         if reference is row:
             return False
         match = {"image": str(self.raw / "images" / row["image"]),
-                 "mask": str(self.raw / "annotation_masks" / row["mask"]),
+                 "mask": str(raw_annotation_path(self.raw, row)),
                  "reference": str(self.raw / "images" / reference["image"]),
                  "camera_id": row["camera_id"], "class_ids": row["class_ids"],
                  "class_conflict": set(row["class_ids"]) != set(reference["class_ids"])}
@@ -399,10 +454,23 @@ class ObjectCharacteristics_analysis:
     def object_position_classID_wise_distribution(self, class_id, camera, x, y):
         self.positions[camera][self.names[class_id]][min(19, int(y * 20)), min(19, int(x * 20))] += 1
 
-    def observe(self, row, gray, mask):
+    def observe(self, row, gray, mask, labels=None):
         camera = row["camera_id"]
         ids = set(row["class_ids"]) - {0}
         if not ids:
+            return
+        if labels is not None:
+            planes = labels.astype(np.uint32)
+            packed = (planes[:, :, 0] << 16) | (planes[:, :, 1] << 8) | planes[:, :, 2]
+            laplacian = cv2.Laplacian(gray, cv2.CV_32F)
+            for value in np.unique(packed[(planes[:, :, 0] != 0) & (planes[:, :, 0] != UNKNOWN)]):
+                class_id = int(value) >> 16
+                region = cv2.compare(packed.view(np.int32), int(value), cv2.CMP_EQ)
+                area = cv2.countNonZero(region)
+                self.area_sources[row["instance_label_source"]] += 1
+                self.objectSize_classID_wise_distribution(class_id, camera, area)
+                self.relativeObjectSize_classID_wise_distribution(class_id, camera, area, mask.size)
+                self.observe_geometry(class_id, camera, region, area, laplacian)
             return
         instances = row.get("instances") or []
         white = cv2.countNonZero(mask)
@@ -424,12 +492,14 @@ class ObjectCharacteristics_analysis:
             self.geometry_skips["binary_mask_cannot_attribute_geometry_per_object"] += 1
             return
         class_id, = ids
+        self.observe_geometry(class_id, camera, mask, white, cv2.Laplacian(gray, cv2.CV_32F))
+
+    def observe_geometry(self, class_id, camera, mask, white, laplacian):
         x, y, w, h = cv2.boundingRect(mask)
         m = cv2.moments(mask, binaryImage=True)
         self.object_aspect_ratio_ClassID_wise_distribution(class_id, camera, w, h, max(mask.shape))
         self.object_position_classID_wise_distribution(class_id, camera, m["m10"] / m["m00"] / mask.shape[1],
                                                        m["m01"] / m["m00"] / mask.shape[0])
-        laplacian = cv2.Laplacian(gray, cv2.CV_32F)
         _, texture = cv2.meanStdDev(laplacian, mask=mask)
         name = self.names[class_id]
         self.metrics["Foreground texture · Laplacian variance"][camera][name].append(float(texture[0, 0] ** 2))
@@ -438,8 +508,8 @@ class ObjectCharacteristics_analysis:
     def save(self, output):
         report = {"priority_cameras": list(self.focus),
                   "area_sources": dict(self.area_sources), "geometry_skipped": dict(self.geometry_skips),
-                  "method": "Gazebo instance pixel counts give visible object area; legacy class pixels are area proxies. "
-                            "Geometry uses the binary union only for single-class frames with at most one known instance. "
+                  "method": "Packed class and instance IDs supply per-object area and geometry, grouped by source. "
+                            "Without a label map, area can use manifest proxies and geometry uses only unambiguous binary masks. "
                             "Projected short sides assume aspect-ratio-preserving resize without upscaling. "
                             "Heatmaps use normalized centroids with the origin at the image's upper left.",
                   "metrics_by_camera": {metric: {cam: distributions(groups) for cam, groups in cams.items()}
@@ -500,13 +570,13 @@ def read_manifest(path):
         return [json.loads(line) for line in stream if line.strip()]
 
 
-def export_near_duplicates(raw, matches):
+def export_near_duplicates(raw, matches, rows_by_name):
     """Index flagged near-duplicate pairs and references by original path."""
     raw = raw.resolve()
     rows = []
     for match in matches.values():
         row = {**match, "image": str(raw / "images" / match["image"]),
-               "mask": str(raw / "annotation_masks" / match["mask"]),
+               "mask": str(raw_annotation_path(raw, rows_by_name[match["image"]])),
                "reference": str(raw / "images" / match["reference"])}
         for field in ("image", "mask", "reference"):
             if not Path(row[field]).is_file():
@@ -527,9 +597,10 @@ def analyze(manifest_path, analysis_dir, config):
     issues = []
     edge = config["near_duplicates"]["thumbnail_long_edge"]
 
-    for index, row in enumerate(read_manifest(manifest_path), 1):
+    rows = read_manifest(manifest_path)
+    for index, row in enumerate(rows, 1):
         image_path = raw / "images" / row["image"]
-        mask_path = raw / "annotation_masks" / row["mask"]
+        mask_path = raw_annotation_path(raw, row)
         ids = row["class_ids"]
         if not set(ids) <= names.keys():
             issues.append({"image": row["image"], "issue": "unknown_manifest_class"})
@@ -539,13 +610,33 @@ def analyze(manifest_path, analysis_dir, config):
             continue
         image_bytes, mask_bytes = image_path.read_bytes(), mask_path.read_bytes()
         image = cv2.imdecode(np.frombuffer(image_bytes, np.uint8), cv2.IMREAD_COLOR)
-        mask = cv2.imdecode(np.frombuffer(mask_bytes, np.uint8), cv2.IMREAD_UNCHANGED)
+        annotation = cv2.imdecode(np.frombuffer(mask_bytes, np.uint8), cv2.IMREAD_UNCHANGED)
+        mask = annotation_foreground(annotation, row)
         if image is None or mask is None or mask.shape != image.shape[:2] or mask.dtype != np.uint8:
             issues.append({"image": row["image"], "issue": "unreadable_or_mismatched_pair"})
             continue
         if cv2.countNonZero(mask) != cv2.countNonZero(cv2.compare(mask, 255, cv2.CMP_EQ)):
             issues.append({"image": row["image"], "issue": "nonbinary_mask"})
             continue
+        label_path = instance_map_path(raw, row)
+        labels = None
+        if label_path is not None:
+            labels = unpack(annotation if label_path == mask_path else cv2.imread(str(label_path), cv2.IMREAD_UNCHANGED))
+            if (labels is None or labels.dtype != np.uint8 or labels.shape != image.shape
+                    or not row.get("instance_label_source")
+                    or not (set(np.unique(labels[:, :, 0])) - {0, UNKNOWN}) <= (set(ids) - {0})
+                    or np.any((labels[:, :, 0] != 0) & (mask == 0))):
+                raise ValueError(f"Invalid instance annotation: {label_path}")
+            if row["instance_label_source"] == "gazebo_instance_segmentation":
+                pixels = labels[labels[:, :, 0] != 0].astype(np.uint32)
+                keys = (pixels[:, 0] << 16) | (pixels[:, 1] << 8) | pixels[:, 2]
+                unique, counts = np.unique(keys, return_counts=True)
+                observed = {(int(key) >> 16, int(key) & 65535): int(count) for key, count in zip(unique, counts)}
+                expected = {(item["class_id"], item["instance_id"]): item["pixels"]
+                            for item in row.get("instances", ())}
+                if (observed != expected or {key[0] for key in observed} != set(ids) - {0}
+                        or not np.array_equal(labels[:, :, 0] != 0, mask != 0)):
+                    raise ValueError(f"Gazebo annotation disagrees with manifest: {label_path}")
         characteristics.image_resolution(row, image)
         characteristics.image_aspectRatio(row, image)
         characteristics.image_ClassID_wise_distribution(row)
@@ -553,18 +644,22 @@ def analyze(manifest_path, analysis_dir, config):
         if not characteristics.image_exactDuplicates(row, image_bytes, mask_bytes):
             rgb = reduced(image, edge, cv2.INTER_AREA)
             silhouette = cv2.compare(reduced(mask, edge, cv2.INTER_AREA), 0, cv2.CMP_GT)
-            key = (tuple(sorted(set(ids))), mask.shape)
+            # A matching silhouette can hide a change in the number of same-class objects.
+            instance_counts = None
+            if row.get("instance_label_source") == "gazebo_instance_segmentation":
+                instance_counts = tuple(sorted(Counter(item["class_id"] for item in row["instances"]).items()))
+            key = (tuple(sorted(set(ids))), mask.shape, instance_counts)
             characteristics.image_ClassID_wise_nearDuplicates(key, row, rgb, silhouette)
             characteristics.image_Camera_wise_nearDuplicates(key, row, rgb, silhouette)
         gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
         # Quality proxies use a consistent analysis scale. Object geometry uses the native mask.
         quality.observe(row["camera_id"], ids, gray, mask)
-        objects.observe(row, gray, mask)
+        objects.observe(row, gray, mask, labels)
         if index % 5000 == 0:
             print(f"{session}: analyzed {index} manifest rows", flush=True)
 
     matches = {row["image"]: row for row in characteristics.class_matches + characteristics.camera_matches}
-    export_near_duplicates(raw, matches)
+    export_near_duplicates(raw, matches, {row["image"]: row for row in rows})
     report = characteristics.save(output / "imageCharacteristics_analysis", issues)
     quality.save(output / "imageQuality_analysis")
     objects.save(output / "ObjectCharacteristics_analysis")
@@ -572,17 +667,291 @@ def analyze(manifest_path, analysis_dir, config):
           f"{len(issues)} input issues; reports in {output}", flush=True)
 
 
+class RawImageDataAnalysis:
+    def __init__(self, config, flags):
+        self.config = config
+        self.flags = flags
+        self.class_counts = Counter()
+        self.resolutions = Counter()
+        self.aspects = Counter()
+        self.blur_scores = []
+        self.near_duplicates = {}
+        self.exact_pixels = {}
+        self.recent = defaultdict(lambda: deque(maxlen=config["near_duplicates"]["window"]))
+        self.comparable = 0
+
+    def objectClasswise_image_distribution(self, class_ids):
+        self.class_counts.update(class_ids)
+
+    def image_resolution(self, dimensions):
+        self.resolutions[f"{dimensions[0]}×{dimensions[1]}"] += 1
+
+    def image_aspect_ratio(self, dimensions):
+        width, height = dimensions
+        divisor = int(np.gcd(width, height))
+        self.aspects[f"{width // divisor}:{height // divisor}"] += 1
+
+    def image_blur(self, stem, image):
+        settings = self.config["blur"]
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        gray = reduced(gray, settings["long_edge"], cv2.INTER_AREA)
+        score = float(cv2.Laplacian(gray, cv2.CV_64F).var())
+        self.blur_scores.append(score)
+        if score < settings["laplacian_variance_below"]:
+            self.flags["blur_data"][stem] = {"laplacian_variance": round(score, 4)}
+
+    """
+    Levels of finding duplicates:
+    1. file Hash --> use SHA256 for finding exact byte-by-byte duplicates
+    2. Perceptual Hashing --> use pHash,dHash,aHash for finding near dup;icates but mostly works well for exact duplicates
+    3. Embedded Similarity(similarity Duplicates) --> use CLIP or SigLIP
+    """
+    def image_nearduplicates(self, stem, row, image, mask):
+        settings = self.config["near_duplicates"]
+        edge = settings["thumbnail_long_edge"]
+        key = (row["camera_id"], tuple(sorted(row["class_ids"])), size(image))
+        self.comparable += 1
+        exact_key = (key[1:], hashlib.sha256(image).digest(), hashlib.sha256(mask).digest())
+        previous = self.exact_pixels.setdefault(exact_key, stem)
+        rgb = reduced(image, edge, cv2.INTER_AREA)
+        binary_mask = cv2.compare(reduced(mask, edge, cv2.INTER_AREA), 0, cv2.CMP_GT)
+        if previous != stem:
+            self.near_duplicates[stem] = {"reference": previous, "match": "exact_decoded_pair"}
+        else:
+            best = None
+            for reference, old_rgb, old_mask in self.recent[key]:
+                mae = cv2.norm(rgb, old_rgb, cv2.NORM_L1) / rgb.size
+                if mae > settings["max_rgb_mae"]:
+                    continue
+                union = cv2.bitwise_or(binary_mask, old_mask)
+                union_size = cv2.countNonZero(union)
+                iou = cv2.countNonZero(cv2.bitwise_and(binary_mask, old_mask)) / union_size if union_size else 1.0
+                foreground_mae = (cv2.norm(rgb, old_rgb, cv2.NORM_L1, mask=union) / (3 * union_size)
+                                  if union_size else 0.0)
+                if iou < settings["min_mask_iou"] or foreground_mae > settings["max_foreground_rgb_mae"]:
+                    continue
+                if best is None or mae < best["rgb_mae"]:
+                    best = {"reference": reference, "match": "near", "rgb_mae": mae,
+                            "foreground_rgb_mae": foreground_mae, "mask_iou": iou}
+            if best is not None:
+                self.near_duplicates[stem] = best
+        self.recent[key].append((stem, rgb, binary_mask))
+
+class RawMaskAnnotationDataAnalysis:
+    def __init__(self, class_ids, flags):
+        self.class_ids = set(class_ids)
+        self.flags = flags
+        self.class_counts = Counter()
+
+    def objectClasswise_mask_distribution(self, stem, row, mask):
+        errors = []
+        if mask.ndim != 2 or mask.dtype != np.uint8 or np.any((mask != 0) & (mask != 255)):
+            errors.append("mask_must_be_single_channel_uint8_with_values_0_and_255")
+        white = int(np.count_nonzero(mask == 255))
+        if row is None:
+            errors.append("missing_manifest_row")
+        else:
+            ids = row["class_ids"]
+            if not isinstance(ids, list) or not ids or any(
+                type(class_id) is not int or class_id not in self.class_ids for class_id in ids
+            ) or len(set(ids)) != len(ids) or (0 in ids and ids != [0]):
+                errors.append("invalid_class_ids")
+            else:
+                counts = row.get("class_pixels", {})
+                valid_counts = isinstance(counts, dict) and set(counts) == {
+                    str(class_id) for class_id in ids if class_id != 0
+                } and all(type(value) is int and value > 0 for value in counts.values())
+                if (ids == [0]) != (white == 0):
+                    errors.append("background_or_foreground_disagrees_with_manifest")
+                if not valid_counts:
+                    errors.append("class_pixel_keys_or_counts_disagree_with_class_ids")
+                elif counts:
+                    total = sum(counts.values())
+                    # Legacy HSV class masks may overlap. Gazebo assigns one label per pixel.
+                    if row.get("annotation_source") == "gazebo_instance_segmentation":
+                        instances = Counter()
+                        instance_rows = row.get("instances")
+                        if isinstance(instance_rows, list) and all(
+                            isinstance(instance, dict)
+                            and type(instance.get("class_id")) is int
+                            and type(instance.get("instance_id")) is int
+                            and type(instance.get("pixels")) is int and instance["pixels"] > 0
+                            for instance in instance_rows
+                        ):
+                            for instance in instance_rows:
+                                instances[str(instance["class_id"])] += instance["pixels"]
+                        else:
+                            errors.append("invalid_gazebo_instance_rows")
+                        if total != white or dict(instances) != counts:
+                            errors.append("gazebo_class_or_instance_counts_disagree_with_mask")
+                    elif not max(counts.values()) <= white <= total:
+                        errors.append("legacy_foreground_count_inconsistent_with_manifest")
+            if not errors:
+                self.class_counts.update(ids)
+        if errors:
+            self.flags["wrong_annotation"][stem] = {"errors": errors, "white_pixels": white}
+        return not errors
+
+    def mask_resolution(self, stem, image_size, mask_size):
+        if image_size != mask_size:
+            self.flags["resolution_error_annotation"][stem] = {"image": image_size, "mask": mask_size}
+
+    def mask_aspect_ratio(self, stem, image_size, mask_size):
+        if image_size[0] * mask_size[1] != image_size[1] * mask_size[0]:
+            self.flags["aspect_ratio_error_annotation"][stem] = {"image": image_size, "mask": mask_size}
+
+def inventory(raw, folder, extension):
+    return {path.stem: path for path in (raw / folder).glob(f"*{extension}") if path.is_file()}
+
+def load_manifest(manifest, flags, *, absolute=False):
+    rows = {}
+    if not manifest.is_file():
+        return rows
+    with manifest.open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            try:
+                row = json.loads(line)
+                name = row["image"]
+                stem = Path(name).stem
+                mask = row["mask"]
+                valid_paths = (Path(name).is_absolute() and Path(mask).is_absolute()
+                               if absolute else name == Path(name).name and mask == Path(mask).name)
+                if (not valid_paths or Path(name).name != stem + ".jpg" or Path(mask).name != stem + ".png"
+                        or type(row["camera_id"]) is not str
+                        or not isinstance(row["class_ids"], list)):
+                    raise ValueError("Invalid pair names, camera or class list")
+            except (ValueError, KeyError, TypeError) as error:
+                flags["pairing_errors"][f"manifest_line_{line_number}"] = {"error": str(error)}
+                continue
+            if stem in rows:
+                flags["pairing_errors"][stem] = {"error": "duplicate_manifest_row"}
+            else:
+                rows[stem] = row
+    return rows
+
+def plots(output, rgb, masks, classes, threshold):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(2, 2, figsize=(13, 8), layout="constrained")
+    labels = [entry["name"] for entry in classes.values()]
+    positions = np.arange(len(classes))
+    axes[0, 0].bar(positions - 0.18, [rgb.class_counts[i] for i in classes], 0.36, label="RGB manifest")
+    axes[0, 0].bar(positions + 0.18, [masks.class_counts[i] for i in classes], 0.36, label="Consistent mask")
+    axes[0, 0].set_xticks(positions, labels, rotation=30, ha="right")
+    axes[0, 0].set_title("Images per class")
+    axes[0, 0].legend()
+    for ax, values, title in ((axes[0, 1], rgb.resolutions, "RGB resolution"),
+                              (axes[1, 0], rgb.aspects, "RGB aspect ratio")):
+        ax.bar(list(values), list(values.values()))
+        ax.set_title(title)
+    axes[1, 1].hist(np.log1p(rgb.blur_scores), bins=30)
+    axes[1, 1].axvline(np.log1p(threshold), color="red", linestyle="--", label="Review threshold")
+    axes[1, 1].set_xlabel("log(1 + Laplacian variance)")
+    axes[1, 1].set_title("RGB sharpness scores")
+    axes[1, 1].legend()
+    fig.savefig(output / "distribution.png", dpi=150)
+    plt.close(fig)
+
+    count = len(rgb.near_duplicates)
+    eligible = rgb.comparable
+    fig, ax = plt.subplots(figsize=(6, 3.3), layout="constrained")
+    ax.bar(["Repeat candidates", "Other compared frames"], [count, eligible - count])
+    rate = 100 * count / eligible if eligible else 0
+    ax.set_title(f"Repeat candidates: {count}/{eligible} ({rate:.1f}%)")
+    ax.set_ylabel("Image–mask pairs")
+    fig.savefig(output / "near_duplicates.png", dpi=150)
+    plt.close(fig)
+
+def audit(session, config, analysis_dir):
+    """Audit the retained index without writing duplicate image or mask files."""
+    flags = {category: {} for category in CATEGORIES}
+    manifest = session / NEAR_REVIEW / COMBINED_NEAR
+    if not manifest.is_file():
+        print(f"{session.name}: no combined index, skipped", flush=True)
+        return
+    rows = load_manifest(manifest, flags, absolute=True)
+    images = {stem: Path(row["image"]) for stem, row in rows.items()}
+    annotations = {stem: Path(row["mask"]) for stem, row in rows.items()}
+    rgb = RawImageDataAnalysis(config, flags)
+    masks = RawMaskAnnotationDataAnalysis(config["classes"], flags)
+    stems = sorted(images.keys() | annotations.keys() | rows.keys())
+    for stem in stems:
+        row = rows.get(stem)
+        ids = row["class_ids"] if row is not None else []
+        image_bytes = images[stem].read_bytes() if stem in images and images[stem].is_file() else None
+        image = cv2.imdecode(np.frombuffer(image_bytes, np.uint8), cv2.IMREAD_COLOR) if image_bytes else None
+        annotation = cv2.imread(str(annotations[stem]), cv2.IMREAD_UNCHANGED) if stem in annotations and annotations[stem].is_file() else None
+        mask = annotation_foreground(annotation, row)
+        issues = []
+        if image is None:
+            issues.append("missing_or_unreadable_image")
+        if mask is None:
+            issues.append("missing_or_unreadable_mask")
+        if row is None:
+            issues.append("missing_manifest_row")
+        elif image is not None:
+            if size(image) != (row.get("width"), row.get("height")):
+                issues.append("rgb_dimensions_disagree_with_manifest")
+            if row.get("rgb_sha256") and hashlib.sha256(image_bytes).hexdigest() != row["rgb_sha256"]:
+                issues.append("rgb_checksum_disagrees_with_manifest")
+        if issues:
+            flags["pairing_errors"].setdefault(stem, {})["issues"] = issues
+        if image is not None:
+            rgb.objectClasswise_image_distribution({
+                i for i in ids if type(i) is int and i in config["classes"]
+            })
+            rgb.image_resolution(size(image))
+            rgb.image_aspect_ratio(size(image))
+            rgb.image_blur(stem, image)
+        if mask is not None:
+            consistent = masks.objectClasswise_mask_distribution(stem, row, mask)
+            if image is not None:
+                masks.mask_resolution(stem, size(image), size(mask))
+                masks.mask_aspect_ratio(stem, size(image), size(mask))
+                if consistent and not issues and size(image) == size(mask):
+                    rgb.image_nearduplicates(stem, row, image, mask)
+    flags["nearduplicates_data"] = rgb.near_duplicates
+    report = {
+        "session": session.name, "counts": {"images": len(images), "masks": len(annotations),
+                                             "manifest_rows": len(rows)},
+        "class_names": {key: entry["name"] for key, entry in config["classes"].items()},
+        "classwise_images": dict(rgb.class_counts), "classwise_consistent_masks": dict(masks.class_counts),
+        "image_resolution": dict(rgb.resolutions), "image_aspect_ratio": dict(rgb.aspects),
+        "blur_laplacian_variance": {
+            name: round(float(np.percentile(rgb.blur_scores, percentile)), 4) if rgb.blur_scores else None
+            for name, percentile in (("min", 0), ("p10", 10), ("median", 50), ("max", 100))
+        },
+        "near_duplicate_geometry": "preserve_aspect_ratio",
+        "near_duplicate_comparable_pairs": rgb.comparable,
+        "near_duplicate_match_types": dict(Counter(item["match"] for item in rgb.near_duplicates.values())),
+        "thresholds": {name: config[name] for name in ("blur", "near_duplicates")},
+        "flag_counts": {category: len(entries) for category, entries in flags.items()},
+        "flags": flags,
+    }
+    output = analysis_dir / session.name / "processed_nearduplicates_analysis"
+    output.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".report-", dir=output) as staged:
+        staged = Path(staged)
+        plots(staged, rgb, masks, config["classes"], config["blur"]["laplacian_variance_below"])
+        (staged / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+        for path in staged.iterdir():
+            path.replace(output / path.name)
+    print(f"{session.name}: {len(images)} images, {len(annotations)} masks | {report['flag_counts']}", flush=True)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=CONFIG)
     parser.add_argument("--session", action="append", help="Analyze only the named session; repeat to select more.")
+    parser.add_argument("--processed", action="store_true", help="Audit the retained index instead of analyzing raw pairs")
     options = parser.parse_args()
     path = options.config.expanduser().resolve()
     # Open the analysis_variable.yaml file and load it into Python.
     config = yaml.safe_load(path.read_text())
     if config.get("total_classes", len(config["classes"])) != len(config["classes"]):
         parser.error("total_classes must match the configured class map")
-    dataset = (path.parent / Path(config.get("dataset_dir2", config["dataset_dir"])).expanduser()).resolve()
+    dataset = (path.parent / Path(config.get("dataset_dir2") or config["dataset_dir"]).expanduser()).resolve()
     analysis = (path.parent / Path(config.get("analysis_dir", "../dataset_analysis")).expanduser()).resolve()
     # get all session's manifest.jsonl files.
     # or
@@ -596,7 +965,10 @@ def main():
         parser.error(f"No session manifests found under {dataset}")
     cv2.setNumThreads(1)
     for manifest in manifests:
-        analyze(manifest, analysis, config)
+        if options.processed:
+            audit(manifest.parent.parent, config, analysis)
+        else:
+            analyze(manifest, analysis, config)
 
 
 if __name__ == "__main__":

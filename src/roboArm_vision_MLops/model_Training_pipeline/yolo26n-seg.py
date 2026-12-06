@@ -7,7 +7,7 @@ from ultralytics import YOLO
 def main():
     directory = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=directory.parent / "model_Fit_dataset/data.yaml")
+    parser.add_argument("--data", type=Path, default=directory.parent / "model_dataset/data.yaml")
     parser.add_argument("--weights", default="yolo26n-seg.pt")
     parser.add_argument("--epochs", type=int, default=1)
     parser.add_argument("--batch", type=int, default=2, help="Images per batch. Default: 2.")

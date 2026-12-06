@@ -5,10 +5,15 @@ Computer-vision pipeline within the RoboArm ROS 2 workspace.
 ## Environment
 
 ```bash
-source ~/ros2_projects/roboArm_rosws/src/roboArm_vision_MLops/activate.sh
+source ~/ros2_projects/roboArm_rosws/scripts/setup-venv.bash
 ```
 
+<<<<<<< Updated upstream
 `.venv` links to the existing RoboArm environment at `~/py_venv/ros2_roboArm_pyvenv`. There was no virtual environment directly inside the ROS workspace. This reuses the environment already used for RoboArm, including its ROS system packages and inherited ROS paths. NumPy is kept below 2 and OpenCV below 4.12 to preserve compatibility with existing ROS binary packages.
+=======
+This loads ROS 2 Jazzy, the RoboArm workspace overlay, and the shared Python
+environment at `~/py_venv/ros2_roboArm_pyvenv`.
+>>>>>>> Stashed changes
 
 
 ## Capture layout
@@ -18,9 +23,7 @@ dataset/
 └── <sessionID>/
     └── raw_dataset/
         ├── images/
-        ├── annotation_masks/
         ├── instance_labels/
-        ├── label_previews/
         └── manifest.jsonl
 ```
 
@@ -42,7 +45,7 @@ original image–mask pairs by absolute path. The processor keeps all flagged
 background pairs and applies the configured camera retention rates to flagged
 foreground pairs. Its reports go under
 `dataset_analysis/<sessionID>/processed_nearduplicates_analysis/`.
-Use `raw_data_analysis.py --processed` to audit the combined index again.
+Use `raw_dataAnalysis.py --processed` to audit the combined index again.
 
 ## Dataset class IDs
 
@@ -58,51 +61,95 @@ The collection config uses Gazebo's native class IDs.
 | 5 | Purple_box |
 | 6 | Green_apple |
 
-Each matching PNG is the binary mask derived from Gazebo's instance label
-stream. Object pixels are white (`255`) and background pixels are black (`0`).
-A frame with no visible labeled object has an all-black mask.
+For new sessions, `raw_dataset/instance_labels/` contains one color-readable
+16-bit PNG per RGB image. The upper byte of each RGB channel supplies the
+display color. The lower bytes store instance ID low byte, instance ID high
+byte, and class ID in RGB order. Class zero is background. Read with
+`cv2.IMREAD_UNCHANGED` to preserve the IDs. The manifest records the encoding,
+classes and visible instance pixel counts.
 
-## Segmentation training datasets
+## YOLO data ingestion
 
-Run `data_Ingestion_pipeline/prepare_training_dataset.py --instance` after the
-640-pixel resize export. The six-class export uses shared train, validation and
-test splits for YOLO, U-Net and Mask R-CNN. The exporter requires an empty
-destination.
+From the project directory, run the full ingestion pipeline with the existing
+RoboArm Python environment.
 
-Use `model_Fit_dataset/data.yaml` for six-class YOLO segmentation training.
-Each session under `model_Fit_dataset/instance_segmentation/` also has its own
-`data.yaml`. The `binary_foreground/` export contains the one-class baseline.
-YOLO background-only images have no matching TXT file. In COCO they are listed
-under `images` and have no corresponding instances in `annotations`.
+```bash
+~/py_venv/ros2_roboArm_pyvenv/bin/python data_Ingestion_pipeline/run_ingestion.py
+```
 
-### Six-class instance training
+To ingest only the newest session with saved pairs, wait for the collector
+to exit and run:
 
-Future Gazebo captures save a lossless instance PNG in
-`raw_dataset/instance_labels/` with the same stem as the image and binary mask.
-Its PNG RGB byte order is instance low byte, instance high byte, class ID.
-The manifest records the file and its source. Open the corresponding
-`label_previews/` PNG to see object colors on black. The numeric PNG stores
-IDs that can appear almost black in an image viewer. Do not use the preview
-as a training target. Colors are configured in `collection.yaml`.
-Run `data_Ingestion_pipeline/label_visualization.py` to refresh previews for
-existing sessions and audit unexpected black maps.
+```bash
+~/py_venv/ros2_roboArm_pyvenv/bin/python data_Ingestion_pipeline/run_ingestion.py --current
+```
 
-`backfill_instance_labels.py` reconstructs estimated maps for existing sessions.
-It uses the original silhouette and known class for single-class frames, and
-the legacy HSV thresholds inside the silhouette for mixed-class frames.
-Run `process_data_rescaling.py --labels-only` to add maps to already resized
-pairs. The regular rescaler preserves label IDs with nearest-neighbor
-interpolation whenever the combined index includes a label-map path.
+With no session selection argument, the command processes all sessions with
+a raw manifest. Repeat
+`--session SESSION_ID` to select specific sessions. For each session the
+runner performs raw analysis, duplicate selection and a processed audit, then
+resizes the retained RGB images and labels to a 640-pixel long edge without
+changing aspect ratio. After all selected sessions succeed, it builds
+train, validation and test splits together, keeping related frames in one split.
+The command stops on any failed stage. A selection with too few independent
+groups for three meaningful splits fails instead of splitting related frames.
 
-Run `prepare_training_dataset.py --instance` to generate the six-class
-dataset under `model_Fit_dataset/instance_segmentation/`. YOLO IDs 0–5
-correspond to Gazebo foreground IDs 1–6. COCO and Mask R-CNN retain IDs 1–6.
-Semantic U-Net uses IDs 0–6 and value 255 for ignored pixels. Use
-`UNetDataset(root, split, semantic=True)` with cross-entropy and
-`ignore_index=255`. Set Mask R-CNN to seven classes including background.
+The training export has one configuration shared by all session splits.
 
-The exporter excludes estimated masks with a missing expected class, less than
-90% foreground coverage, or instance counts that disagree with saved Gazebo
-counts when available. Each training row records its annotation
-source. HSV estimates cannot separate touching same-class objects reliably.
-Use simulator-labeled data for definitive instance and class evaluation.
+```text
+model_dataset/
+├── data.yaml
+└── <sessionID>/
+    ├── images/{train,val,test}/
+    └── labels/{train,val,test}/
+```
+
+A successful run refreshes the export as a unit. When you select specific
+sessions, previously published sessions are included in the combined split.
+Split membership can change when the export is rebuilt. The instance PNGs
+stay with their raw and resized datasets. The exporter
+uses the numeric class and instance IDs to create one YOLO polygon row per
+object. A background-only image has zero polygon rows and no TXT file.
+YOLO IDs 0–5 correspond to Gazebo foreground IDs 1–6.
+
+The training launcher uses `model_dataset/data.yaml` by default.
+
+```bash
+~/py_venv/ros2_roboArm_pyvenv/bin/python model_Training_pipeline/yolo26n-seg.py
+```
+
+To rebuild only the YOLO export from already resized data, run
+`data_Ingestion_pipeline/prepare_training_dataset.py`. To rerun the retained-set
+audit, use `data_Ingestion_pipeline/raw_dataAnalysis.py --processed`.
+
+### Instance label provenance
+
+Raw analysis reads packed IDs to measure area, bounds and centroids
+separately for visible instances, including same-class objects in one frame.
+Image-quality and near-duplicate calculations derive a binary foreground
+silhouette in memory. Resizing preserves packed IDs with nearest-neighbor
+sampling. YOLO export converts each resized instance region to its polygon.
+
+The active raw and resized datasets use a single color instance PNG per image.
+Historical HSV-derived maps remain estimates. Foreground pixels without an
+assigned class use reserved ID 255. They contribute to silhouette and
+coverage checks and are excluded from YOLO polygons. Imports of historical
+sessions with separate binary masks remain supported.
+
+### Verify older sessions before cleanup
+
+A historical session has a binary mask and a separate numeric instance PNG
+for each image. To test conversion without changing those files, stage an
+independent dataset outside the source dataset.
+
+```bash
+~/py_venv/ros2_roboArm_pyvenv/bin/python data_Ingestion_pipeline/stage_instance_migration.py \
+  --output /path/to/staged_dataset
+```
+
+The staging command checks the RGB bytes, class and instance ID round trip,
+and the complete foreground silhouette before publishing the copy. Existing
+raw files, reports, indexes and training splits stay in place. To test
+ingestion on the staged copy, use an analysis config with `dataset_dir2`
+pointing to the staged directory and `analysis_dir` pointing to a fresh reports
+directory. Use a separate `--output` for the staged YOLO export.

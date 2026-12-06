@@ -10,8 +10,9 @@ import cv2
 import numpy as np
 import yaml
 
-from raw_data_analysis import (
-    COMBINED_NEAR, CONFIG, FLAGGED_NEAR, NEAR_REVIEW, audit, inventory, reduced, write_jsonl,
+from raw_dataAnalysis import (
+    COMBINED_NEAR, CONFIG, FLAGGED_NEAR, NEAR_REVIEW, annotation_foreground, audit, instance_map_path,
+    inventory, raw_annotation_path, reduced, unpack, write_jsonl,
 )
 
 REPORT = "duplicate_processing.json"
@@ -30,9 +31,9 @@ def exact_signature(row, images, masks):
     return image.shape, mask.shape, mask.dtype, hashlib.sha256(image).digest(), hashlib.sha256(mask).digest()
 
 
-def frame_distance(stem, reference, images, masks, edge):
+def frame_distance(stem, reference, images, masks, row, edge):
     image = cv2.imread(str(images[stem]), cv2.IMREAD_COLOR)
-    mask = cv2.imread(str(masks[stem]), cv2.IMREAD_GRAYSCALE)
+    mask = annotation_foreground(cv2.imread(str(masks[stem]), cv2.IMREAD_UNCHANGED), row)
     if image is None or mask is None:
         raise ValueError(f"Cannot rank near duplicate: {stem}")
     rgb = reduced(image, edge, cv2.INTER_AREA)
@@ -79,13 +80,13 @@ def select_near(near, canonical, images, masks, rows, edge, retention):
         scores = {stem: None for stem in candidates}
         if candidates_for_ranking:
             image = cv2.imread(str(images[anchor]), cv2.IMREAD_COLOR)
-            mask = cv2.imread(str(masks[anchor]), cv2.IMREAD_GRAYSCALE)
+            mask = annotation_foreground(cv2.imread(str(masks[anchor]), cv2.IMREAD_UNCHANGED), rows[anchor])
             if image is None or mask is None:
                 raise ValueError(f"Cannot read cluster reference: {anchor}")
             reference = (reduced(image, edge, cv2.INTER_AREA),
                          cv2.compare(reduced(mask, edge, cv2.INTER_AREA), 0, cv2.CMP_GT))
             for stem in candidates_for_ranking:
-                score = frame_distance(stem, reference, images, masks, edge)
+                score = frame_distance(stem, reference, images, masks, rows[stem], edge)
                 scores[stem] = score
                 ranked_by_camera[rows[stem]["camera_id"]].append((score, stem))
         details.append({"reference": anchor, "unflagged_references": anchors,
@@ -139,7 +140,9 @@ def process(session, analysis_root, config):
     rows = read_rows(manifest)
     by_stem = {Path(row["image"]).stem: row for row in rows}
     images = inventory(raw, "images", ".jpg")
-    masks = inventory(raw, "annotation_masks", ".png")
+    masks = {stem: raw_annotation_path(raw, row) for stem, row in by_stem.items()}
+    if any(not mask.is_file() for mask in masks.values()):
+        raise ValueError(f"Missing raw annotation for {session.name}")
     if len(by_stem) != len(rows) or by_stem.keys() != images.keys() or by_stem.keys() != masks.keys():
         raise ValueError(f"Raw manifest and pair inventory disagree for {session.name}")
     if any(row["image"] != images[stem].name or row["mask"] != masks[stem].name
@@ -201,11 +204,10 @@ def process(session, analysis_root, config):
                 signatures[candidate] = exact_signature(candidate, images, masks)
         if signatures[stem] != signatures[reference]:
             raise ValueError(f"Refusing to remove a nonidentical pair: {stem}")
-        label_names = [by_stem[key].get("instance_label_map") for key in (stem, reference)]
-        if any(label_names):
-            if all(label_names):
-                label_maps = [cv2.imread(str(raw / "instance_labels" / name), cv2.IMREAD_UNCHANGED)
-                              for name in label_names]
+        label_paths = [instance_map_path(raw, by_stem[key]) for key in (stem, reference)]
+        if any(label_paths):
+            if all(label_paths):
+                label_maps = [unpack(cv2.imread(str(path), cv2.IMREAD_UNCHANGED)) for path in label_paths]
                 if all(label is not None for label in label_maps) and np.array_equal(*label_maps):
                     continue
             # Identical RGB and foreground do not prove identical instance labels.
@@ -226,7 +228,7 @@ def process(session, analysis_root, config):
     ]
     for row in processed_rows:
         if row.get("instance_label_map"):
-            row["instance_label_map"] = str((raw / "instance_labels" / row["instance_label_map"]).resolve())
+            row["instance_label_map"] = str(instance_map_path(raw, row).resolve())
     combined = session / NEAR_REVIEW / COMBINED_NEAR
     write_jsonl(combined, processed_rows)
     results.mkdir(parents=True, exist_ok=True)
@@ -244,7 +246,7 @@ def process(session, analysis_root, config):
         "processed_pairs": len(selected), "class_distribution": count_by_class,
     }
     previous_report.write_text(json.dumps(summary, indent=2) + "\n")
-    audit(session, config, analysis_root, processed=True)
+    audit(session, config, analysis_root)
     print(f"{session.name}: {len(exact)} exact excluded, "
           f"{len(retained_near)}/{len(near)} near candidates retained across {len(clusters)} clusters, "
           f"{len(selected)} indexed pairs", flush=True)
@@ -257,7 +259,7 @@ def main():
     args = parser.parse_args()
     path = args.config.expanduser().resolve()
     config = yaml.safe_load(path.read_text())
-    dataset = path.parent / Path(config["dataset_dir"]).expanduser()
+    dataset = path.parent / Path(config.get("dataset_dir2") or config["dataset_dir"]).expanduser()
     analysis = path.parent / Path(config.get("analysis_dir", "../dataset_analysis")).expanduser()
     if args.session:
         if any(Path(name).name != name or name in (".", "..") for name in args.session):
