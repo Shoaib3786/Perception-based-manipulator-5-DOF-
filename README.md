@@ -6,6 +6,19 @@ I developed a custom robotic arm from scratch in Gazebo to learn how visual perc
 
 https://github.com/user-attachments/assets/59f17d8a-ea37-4d1c-9f52-54c49e8454e4
 
+## Documentation
+
+| Guide | Contents |
+| --- | --- |
+| [Environment Setup & Robot Setup Commands](docs/SETUP_AND_USAGE.md) | Build, launch, camera recording and pick commands for the existing baseline |
+| [Robot Segmentation & Moveit2 Planning & Execution](docs/SETUP_AND_USAGE.md) | Build, launch, camera recording and pick commands for the existing baseline |
+| [ROS interfaces](docs/ROS_INTERFACES.md) | Packages, topics, messages and services |
+| [Motion package](src/roboarm_motion/README.md) | MoveIt configuration and motion interface |
+| [Development notes](docs/development-notes.md) | Earlier experiments and project history |
+| [MLOps Commands](docs/development-notes.md) | Commands to be used for performing Dataset collection & Ananlysis for Model Training|
+| [MLOps analysis report](docs/MLOps_Analysis_Report.md) | Dataset analysis, preprocessing decisions, architecture reasoning and initial results |
+
+
 ## Phase 1 — Robot development and Perception Implementation using Simple segmentation technique called HSV color tracker
 
 - Designed a 5-DOF manipulator with four revolute joints, one prismatic joint and a separately controlled gripper.
@@ -18,8 +31,22 @@ The HSV implementation remains available as a working baseline for comparison wi
 RGB-D camera → HSV segmentation → Depth fusion → Object point cloud → TF2 → MoveIt 2 → Arm and gripper
 ```
 
-***Important Commands***
-
+***Setup Commands***
+1. Clone project: 
+```bash
+```
+2. ROS2 build:
+```bash
+```
+3. Setup Terminal:
+```bash
+```
+4. Start RVIZ:
+```bash
+```
+5. Start Gazebo:
+```bash
+```
 
 [Run the existing HSV-based simulation](docs/SETUP_AND_USAGE.md) · [ROS topics and interfaces](docs/ROS_INTERFACES.md)
 
@@ -61,13 +88,3 @@ RGB image → YOLO26n-seg → Instance masks
 ```
 
 The learned model has been trained and evaluated offline; it is not yet integrated into the ROS runtime. I am also working towards reliable scene-level validation, collision-aware planning and quantitative grasp evaluation.
-
-## Documentation
-
-| Guide | Contents |
-| --- | --- |
-| [MLOps analysis report](docs/MLOps_Analysis_Report.md) | Dataset analysis, preprocessing decisions, architecture reasoning and initial results |
-| [Setup and usage](docs/SETUP_AND_USAGE.md) | Build, launch, camera recording and pick commands for the existing baseline |
-| [ROS interfaces](docs/ROS_INTERFACES.md) | Packages, topics, messages and services |
-| [Motion package](src/roboarm_motion/README.md) | MoveIt configuration and motion interface |
-| [Development notes](docs/development-notes.md) | Earlier experiments and project history |
