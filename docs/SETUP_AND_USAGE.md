@@ -120,27 +120,9 @@ Keep the nodes running until the action result arrives. Closing its terminal is 
 - The carried object is represented by an approximate sphere. Its actual attachment, contact, and slipping are to be worked upon.
 - The gripper’s closing motion has no force/contact feedback yet.
 
-
 ### Optional tools
 
-**1. Collect a dataset** (stop other simulation sessions first):
-
-```bash
-ros2 launch roboarm_urdf_description gazebo.launch.py enable_cameras:=true record_dataset:=true image_width:=1280 image_height:=720
-```
-
-The included recorder writes JPEG frames from all five cameras to `dataset_dir`. Stop recording with Ctrl+C. This is the repository's built-in recorder; external annotation and training scripts are not included.
-
-**2. Control robot joints using keyboard keys** in a separate session with Gazebo running:
-```bash
-ros2 run roboarm_motion keyboard_teleop --ros-args -p use_sim_time:=true
-```
-
-
-https://github.com/user-attachments/assets/db317907-b733-436c-8279-a4aabdacac86
-
-
-**3. Inspect only the robot model** in a separate session, with Gazebo stopped:
+**1. Inspect only the robot model** in a separate session, with Gazebo stopped:
 
 ```bash
 ros2 launch roboarm_urdf_description display.launch.py
@@ -148,26 +130,57 @@ ros2 launch roboarm_urdf_description display.launch.py
 
 This uses the joint-state GUI for visual inspection, not Gazebo control. Do not run it alongside the simulation because it introduces another robot-state/joint-state source.
 
-**4. Open RViz without a second robot_state_publisher node starts:**
+**2. Open RViz without a second robot_state_publisher node starts:**
 
 ```bash
 rviz2 -d "$(ros2 pkg prefix --share roboarm_urdf_description)/rviz/rviz_config_display.rviz" \
   --ros-args -p use_sim_time:=true
 ```
 
-**5. Tune HSV thresholds** instead of running segmentation:
+**3. Tune HSV thresholds** instead of running segmentation:
 
 ```bash
 ros2 run perception_roboarm hsvTracking_node --ros-args -p use_sim_time:=true
 ```
 
-**6. Inspect the ROS connections:**
+**4. Inspect the ROS connections:**
 
 ```bash
 ros2 topic list
 ros2 topic hz /camera/color/image_raw
 ros2 topic info /perception/segmentation_2d --verbose
 ros2 run tf2_ros tf2_echo base_link corrected_optical_frame
+```
+
+
+## MLOps for Model training:
+
+**1. Data Collection**
+***Terminal-1 (Start Gazebo along with all the five camera)***
+``bash
+ros2 launch roboarm_urdf_description gazebo.launch.py \
+  enable_cameras:=true record_dataset:=false \
+  image_width:=1280 image_height:=720
+``
+***Terminal-2 (Start Collecting images)***
+```bash
+python data_collection_pipeline/collect_gazebo.py
+```
+Press p to arm capture, then move the robot or change the scene. The collector saves RGB images and color instance PNGs under dataset/<sessionID>/raw_dataset/. It prints the session ID when capture starts. Wait for the collector to finish, or press q when you’re done collecting.
+
+**Terminal-3 (Control robot joints using keyboard keys)**:
+```bash
+ros2 run roboarm_motion keyboard_teleop --ros-args -p use_sim_time:=true
+```
+
+https://github.com/user-attachments/assets/db317907-b733-436c-8279-a4aabdacac86
+
+***2. Data Ingestion***
+- Perform Raw Dataset analysis (Image level, Object Level)
+- Perform Duplicates Handling
+- Perform Resizing
+```bash
+python data_Ingestion_pipeline/run_ingestion.py --current
 ```
 
 For direct `PointStamped` XYZ targets, see the [motion package guide](../src/roboarm_motion/README.md#send-xyz-directly).
