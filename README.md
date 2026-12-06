@@ -10,8 +10,8 @@ https://github.com/user-attachments/assets/59f17d8a-ea37-4d1c-9f52-54c49e8454e4
 
 | Guide | Contents |
 | --- | --- |
-| [Start Robot Segmentation & Moveit2 motion](docs/SETUP_AND_USAGE.md) | HSV based RGB-D camera segmentation and pick commands for the existing baseline |
-| [ROS interfaces Info List](docs/ROS_INTERFACES.md) | Packages, topics, messages and services Used|
+| [Start Robot Segmentation & Moveit2 motion](docs/Segmentation&MoveIt2_commands.md) | Commands for starting Robot to perform HSV based RGB-D camera segmentation and pick operation in the existing scene|
+| [ROS interfaces Info List](docs/ROS_INTERFACES.md) | List of all the Packages, topics, messages and services Used|
 | [Motion package](src/roboarm_motion/README.md) | MoveIt configuration and motion interface |
 | [Development notes](docs/development-notes.md) | Earlier experiments and project history |
 | [MLOps Commands](docs/development-notes.md) | Commands to be used for performing Dataset collection & Ananlysis for Model Training|
@@ -56,7 +56,7 @@ source install/setup.bash
 ros2 launch roboarm_urdf_description gazebo.launch.py image_width:=640 image_height:=480
 ```
 
-[Run the existing HSV-based simulation](docs/SETUP_AND_USAGE.md) · [ROS topics and interfaces](docs/ROS_INTERFACES.md)
+[Run the Segmentation & Perform Pick Motion](docs/Segmentation&MoveIt2_commands.md) · [List of all the ROS2 topics and interfaces used](docs/ROS_INTERFACES.md)
 
 ## Phase 2 — CNN-based instance segmentation and MLOps
 
