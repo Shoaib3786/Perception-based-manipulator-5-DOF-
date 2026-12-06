@@ -13,9 +13,9 @@ https://github.com/user-attachments/assets/59f17d8a-ea37-4d1c-9f52-54c49e8454e4
 | [Start Robot Segmentation & Moveit2 motion](docs/Segmentation&MoveIt2_commands.md) | Commands for starting the robot to perform HSV based RGB-D camera segmentation and pick operation in the existing scene|
 | [ROS interfaces Info List](docs/ROS_INTERFACES.md) | List of all the Packages, topics, messages and services Used|
 | [Motion package details](src/roboarm_motion/README.md) | Detail MoveIt configuration and motion interface|
-| [Development notes](docs/development-notes.md) | Earlier experiments and project history|
 | [MLOps Commands](docs/MLOps.md) | Commands to be used for performing Dataset collection & Ananlysis for Model Training|
 | [MLOps analysis report](docs/MLOps_Analysis_Report.md) | Dataset analysis, preprocessing decisions, architecture reasoning and initial results|
+| [Development notes](docs/development-notes.md) | Earlier experiments and project history|
 
 
 ## Phase 1 — Robot development and Perception Implementation using Simple segmentation technique called HSV color tracker
