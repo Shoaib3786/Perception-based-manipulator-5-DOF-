@@ -14,7 +14,7 @@ https://github.com/user-attachments/assets/59f17d8a-ea37-4d1c-9f52-54c49e8454e4
 | [ROS interfaces Info List](docs/ROS_INTERFACES.md) | List of all the Packages, topics, messages and services Used|
 | [Motion package](src/roboarm_motion/README.md) | MoveIt configuration and motion interface|
 | [Development notes](docs/development-notes.md) | Earlier experiments and project history|
-| [MLOps Commands](docs/development-notes.md) | Commands to be used for performing Dataset collection & Ananlysis for Model Training|
+| [MLOps Commands](docs/MLOps.md) | Commands to be used for performing Dataset collection & Ananlysis for Model Training|
 | [MLOps analysis report](docs/MLOps_Analysis_Report.md) | Dataset analysis, preprocessing decisions, architecture reasoning and initial results|
 
 
@@ -90,9 +90,7 @@ flowchart TD
 The next step is to integrate the trained segmentation model into the existing ROS 2 pipeline, mapping predicted masks back to the original RGB-D frame for 3D localization.
 
 ```text
-RGB image → YOLO26n-seg → Instance masks
-                           + Aligned depth and camera intrinsics
-                           → Object point clouds → TF2 → MoveIt 2
+RGB image → YOLO26n-seg → Instance masks + Aligned depth and camera intrinsics → Object point clouds → TF2 → MoveIt2
 ```
 
 The learned model has been trained and evaluated offline; it is not yet integrated into the ROS runtime. I am also working towards reliable scene-level validation, collision-aware planning and quantitative grasp evaluation.
