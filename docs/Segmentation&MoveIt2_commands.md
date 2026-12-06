@@ -4,7 +4,7 @@
 
 ## Start Simulation:
 
-### 1. Terminal 1 — simulation and controllers
+**1. Terminal 1 — simulation and controllers**
 custom image size argument provided so that different kind of detection model who ask different input image size could be integrated with the captured images easily. In this it uses  camera5(Claw link mounted camera) only.
 ```bash
 ros2 launch roboarm_urdf_description gazebo.launch.py image_width:=640 image_height:=480
@@ -24,7 +24,7 @@ Use only one of these simulation commands at a time.
 
 ## Segmentation and Point Clouds:
 
-### 3. Terminal 2 — 2D segmentation
+**2. Terminal 2 — 2D segmentation**
 
 ```bash
 ros2 run perception_roboarm segmentation_node --ros-args -p use_sim_time:=true
@@ -32,7 +32,7 @@ ros2 run perception_roboarm segmentation_node --ros-args -p use_sim_time:=true
 
 The OpenCV windows show the original image, accepted mask and labelled regions. This node requires a graphical desktop. Press `q` in an image window or Ctrl+C to stop it.
 
-### 4. Terminal 3 — depth fusion
+**3. Terminal 3 — depth fusion**
 
 ```bash
 ros2 run perception_roboarm depth_node --ros-args -p use_sim_time:=true
@@ -45,7 +45,7 @@ The node waits for calibration and exactly matching depth/segmentation timestamp
 ## MoveIt2 Motion:
 study MoveIt2 implementation in details: [Motion package details](src/roboarm_motion/README.md)
 
-### 5. Terminal 4 — Grasping and Reaching to Target location combined (motion_pick.launch.py)
+**4. Terminal 4 — Grasping and Reaching to Target location combined (motion_pick.launch.py)**
 ```bash
 ros2 launch roboarm_motion pick.launch.py   cloud_topic:=/perception/red/points   velocity_scaling:=0.5 acceleration_scaling:=0.5   grasp_insertion_depth:=0.03
 ```
@@ -65,7 +65,7 @@ For this baseline, select a colour topic containing **one object**. The depth no
 In RViz, do use Fixed Frame `base_link`, planning group `arm`, and inspect the planned path. Add a Marker display for `/approach_node/target_marker` with transient-local durability to see the target.
 
 
-### 6. Terminal 5 — request motion
+**5. Terminal 5 — request motion**
 ```bash
 ros2 service call /pick_node/plan_pick std_srvs/srv/Trigger '{}'
 ```
