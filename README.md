@@ -64,7 +64,7 @@ I wanted to move beyond fixed HSV thresholds towards a perception model that lea
 
 ```mermaid
 flowchart TD
-    A["Gazebo: 4 fixed cameras + wrist RGB-D camera"] --> B["RGB images and segmentation masks"]
+    A["Gazebo: 4 fixed cameras + wrist RGB-D camera"] --> B["Data Collection RGB images and segmentation masks"]
     B --> C["Raw dataset analysis"]
     C --> D["Data ingestion and preprocessing"]
     D --> E["Model architecture and input resolution selection"]
