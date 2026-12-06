@@ -1,6 +1,6 @@
 # Perception-based 5-DOF Manipulator
 
-I developed a custom robotic arm from scratch in Gazebo to learn how visual perception, 3D object localization and motion planning can be combined for pick-and-place operations. I then implemented a simple segmentation using HSV tracker that segments object based on its color and have since moved towards building MLOps style CNN-based instance segmentation with YOLO26n-seg.
+I developed a 5-DOF robotic arm from scratch in Gazebo to learn how visual perception, 3D object localization and motion planning can be combined for pick operations. I then implemented a simple segmentation using HSV tracker that segments object based on its color and have since moved towards building MLOps style CNN-based instance segmentation with YOLO26n-seg.
 
 **ROS 2 Jazzy · Gazebo Harmonic · MoveIt 2 · Python · OpenCV · NumPy · Ultralytics**
 
@@ -83,7 +83,7 @@ flowchart TD
 
 **Key findings:** 12,842 frames were flagged as potential near duplicates. The object-scale analysis suggested that smaller corner-camera objects need finer feature representations. The initial model also revealed class confusion between green and yellow apples, motivating further data and model evaluation.
 
-[**Read the dataset analysis, preprocessing, model-selection reasoning and training results →**](docs/MLOps_Analysis_Report.md)
+[MLOps Commands](docs/MLOps.md) . [**Read the dataset analysis, preprocessing, model-selection reasoning and training results**](docs/MLOps_Analysis_Report.md)
 
 ## Phase 3 — Learned perception integration (next step)
 
