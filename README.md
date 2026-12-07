@@ -85,7 +85,7 @@ flowchart TD
 
 [MLOps Commands](docs/MLOps.md) . [**Read the dataset analysis, preprocessing, model-selection reasoning and training results**](docs/MLOps_Analysis_Report.md)
 
-## Phase 3 — Learned perception integration (next step)
+## Phase 3 — Learned perception integration (Ongoing work)
 
 The next step is to integrate the trained segmentation model into the existing ROS 2 pipeline, mapping predicted masks back to the original RGB-D frame for 3D localization.
 
