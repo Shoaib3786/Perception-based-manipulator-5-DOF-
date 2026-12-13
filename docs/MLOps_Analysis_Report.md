@@ -147,6 +147,11 @@ The normalized confusion matrix is organized with true classes as columns and pr
 | Yellow apple | 12% | 71% missed; 17% classified as green apples |
 | Green apple | 7% | 92% classified as yellow apples |
 
+### Inference results
+<img width="1920" height="1920" alt="train_batch1" src="https://github.com/user-attachments/assets/0855eff7-0bbc-4c6f-88bd-21f69cdfddfe" />
+
+<img width="1920" height="1920" alt="train_batch2" src="https://github.com/user-attachments/assets/bbe285ab-c486-41fb-95f9-1297ae72891b" />
+
 ## Limitations and next steps
 
 1. The report identifies possible data leakage, since I performed handling & retaining of duplicates and then performing train, test split. Thus its required to investigate over the issue of Green apple, yellow apple and pink-box failures by first checking the class distribution after handling the duplicates and then investigating their class labels and their associated images.
