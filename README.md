@@ -62,6 +62,9 @@ ros2 launch roboarm_urdf_description gazebo.launch.py image_width:=640 image_hei
 
 I wanted to move beyond fixed HSV thresholds towards a perception model that learns object characteristics from data. Rather than directly selecting a pretrained model, I worked through dataset collection, analysis, data ingestion, architecture selection and initial model training.
 
+<img width="1920" height="1920" alt="train_batch1" src="https://github.com/user-attachments/assets/0855eff7-0bbc-4c6f-88bd-21f69cdfddfe" />
+
+
 ```mermaid
 flowchart TD
     A["Gazebo: 4 fixed cameras + wrist RGB-D camera"] --> B["Data Collection RGB images and segmentation masks"]
@@ -83,7 +86,9 @@ flowchart TD
 
 **Key findings:** 12,842 frames were flagged as potential near duplicates. The object-scale analysis suggested that smaller corner-camera objects need finer feature representations. The initial model also revealed class confusion between green and yellow apples, motivating further data and model evaluation.
 
-[MLOps Commands](docs/MLOps.md) . [**Read the dataset analysis, preprocessing, model-selection reasoning and training results**](docs/MLOps_Analysis_Report.md)
+[MLOps Commands](docs/MLOps.md) 
+
+[**Read the dataset analysis, preprocessing, model-selection reasoning and training results**](docs/MLOps_Analysis_Report.md)
 
 ## Phase 3 — Learned Yolo model integration (Ongoing work)
 
